@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI games by Ivan Koniashov</title>
+<meta name="description" content="Browser games built with AI agents. Play them right on the page.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI games by Ivan Koniashov">
+<meta property="og:description" content="Browser games built with AI agents. Play them right on the page.">
+<meta property="og:url" content="https://velsimir.github.io/ai-games/">
+<meta property="og:image" content="https://velsimir.github.io/ai-games/media/scrap-pop/punch.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffd21f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band top">
+  <p><b>Ivan Koniashov</b><span data-t="role">Unity Developer</span></p>
+  <nav>
+    <a href="https://t.me/KoniashovIvan">Telegram</a>
+    <a href="https://www.linkedin.com/in/ivan-koniashov-894b29200/">LinkedIn</a>
+    <span class="lang" role="group" aria-label="Language"><button type="button" id="en">EN</button><button type="button" id="ru">RU</button></span>
+  </nav>
+</header>
+<main>
+  <section class="band hero">
+    <div class="intro">
+      <h1 data-t="h1">Games I build with AI agents</h1>
+      <p data-t="lead">This is a portfolio of browser games. I choose the mechanic, the style and what gets cut. Claude Code agents write the code, models and effects from my plans, and I play every build and send it back until it feels right.</p>
+      <p><a class="link" href="https://github.com/Velsimir/unity-claude-agents" data-t="agents">See examples of my agents and skills on GitHub</a></p>
+    </div>
+    <div id="featured"></div>
+  </section>
+  <section class="band more" id="more" hidden>
+    <h2 data-t="moreGames">More games</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section class="band shots">
+    <h2 id="shotsTitle"></h2>
+    <div class="frames" id="frames"></div>
+  </section>
+  <section class="band how">
+    <h2 data-t="how">How a game gets made</h2>
+    <ol id="steps"></ol>
+    <p class="cta"><a class="btn" href="https://github.com/Velsimir/unity-claude-agents" data-t="agentsBtn">Agents and skills on GitHub</a><span data-t="agentsNote">The open part of my library for Claude Code: agents, skills and the knowledge bases they read.</span></p>
+  </section>
+</main>
+<footer class="band">
+  <p data-t="foot">Want to talk about a game or a job?</p>
+  <nav>
+    <a href="https://t.me/KoniashovIvan">Telegram</a>
+    <a href="https://www.linkedin.com/in/ivan-koniashov-894b29200/">LinkedIn</a>
+    <a href="https://github.com/Velsimir">GitHub</a>
+  </nav>
+</footer>
+<noscript><p class="band"><a href="scrap-pop/">Play SCRAP POP</a></p></noscript>
+<script src="games.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

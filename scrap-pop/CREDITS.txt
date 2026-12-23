@@ -1,0 +1,6 @@
+SCRAP POP
+
+Code: Three.js r187 (MIT, see vendor/LICENSE).
+Music: generated with ACE-Step 1.5 (MIT).
+Sound effects: electric guitar synthesised in code, some layered with sounds generated with Stable Audio 3 Small-SFX (Stability AI Community License). Powered by Stability AI.
+3D models and art: generated in code.
