@@ -3,7 +3,7 @@ window.GAMES = [
     id: 'scrap-pop',
     title: 'SCRAP POP',
     play: 'scrap-pop/',
-    itch: '',
+    itch: 'https://velsimir.itch.io/scrap-pop',
     poster: 'media/scrap-pop/punch.jpg',
     video: 'media/scrap-pop/gameplay.mp4',
     pitch: {
