@@ -1,0 +1,7 @@
+DAMKA
+
+Code: Three.js r187 (MIT, see vendor/LICENSE).
+3D models: generated with Meshy, then edited.
+Sky, board and interface art: generated with Google Gemini, then edited.
+Music: generated with ACE-Step 1.5 (MIT).
+Sound effects: generated with Stable Audio 3 Small-SFX (Stability AI Community License). Powered by Stability AI.

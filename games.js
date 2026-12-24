@@ -25,5 +25,34 @@ window.GAMES = [
       { src: 'media/scrap-pop/flight.jpg', en: 'Hooks carry you between tiers', ru: 'Крюки переносят между ярусами' },
       { src: 'media/scrap-pop/merge.jpg', en: 'Three of a colour in a row pop', ru: 'Три шара одного цвета подряд лопаются' }
     ]
+  },
+  {
+    id: 'damka',
+    title: 'DAMKA',
+    name: { en: 'DAMKA', ru: 'ДАМКА' },
+    inside: { en: 'Inside DAMKA', ru: 'Что внутри «Дамки»' },
+    logo: { en: 'damka/art/ui/logo-en.webp', ru: 'damka/art/ui/logo-ru.webp' },
+    play: 'damka/',
+    poster: 'media/damka/poster.jpg',
+    video: 'media/damka/gameplay.mp4',
+    pitch: {
+      en: 'An endless runner on a checkerboard crossed with a boss shooter. Jump over porcelain chess pieces to take them, then fire the stack at the giant at the end of the board.',
+      ru: 'Бесконечный забег по шашечной доске и бой с боссами. Перепрыгивай фарфоровые шахматы, забирай их в стопку и расстреливай ею великана в конце доски.'
+    },
+    facts: {
+      en: ['Endless run', 'Browser, no install', 'Desktop and phone'],
+      ru: ['Бесконечный забег', 'В браузере, без установки', 'Компьютер и телефон']
+    },
+    controls: {
+      en: [['← →', 'change side'], ['Space', 'hold to fire'], ['Mouse', 'swipe or hold'], ['Esc', 'pause']],
+      ru: [['← →', 'сменить сторону'], ['Space', 'держать — огонь'], ['Мышь', 'свайп или зажатие'], ['Esc', 'пауза']]
+    },
+    phone: { en: 'On a phone, swipe to change side and hold to fire. Any orientation works.', ru: 'На телефоне: свайп меняет сторону, зажатие стреляет. Держите как удобно.' },
+    shots: [
+      { src: 'media/damka/1.jpg', en: 'Every piece you jump over joins your stack', ru: 'Каждая съеденная фигура ложится в стопку' },
+      { src: 'media/damka/2.jpg', en: 'The stack is your ammo and your health', ru: 'Стопка — это и патроны, и жизни' },
+      { src: 'media/damka/3.jpg', en: 'Every boss attacks its own way: the knight lands right on the board', ru: 'Каждый босс бьёт по-своему: конь прыгает прямо на доску' },
+      { src: 'media/damka/4.jpg', en: 'Then they shatter into real pieces', ru: 'А потом разлетаются на куски' }
+    ]
   }
 ];

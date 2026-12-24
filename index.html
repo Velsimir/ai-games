@@ -34,11 +34,12 @@
       <p data-t="lead">This is a portfolio of browser games. I choose the mechanic, the style and what gets cut. Claude Code agents write the code, models and effects from my plans, and I play every build and send it back until it feels right.</p>
       <p><a class="link" href="https://github.com/Velsimir/unity-claude-agents" data-t="agents">See examples of my agents and skills on GitHub</a></p>
     </div>
-    <div id="featured"></div>
-  </section>
-  <section class="band more" id="more" hidden>
-    <h2 data-t="moreGames">More games</h2>
-    <div class="grid" id="grid"></div>
+    <div class="deck" id="deck" role="group" aria-roledescription="carousel">
+      <div id="featured" aria-live="polite"></div>
+      <button type="button" class="turn prev" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+      <button type="button" class="turn next" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+      <div class="dots" id="dots"></div>
+    </div>
   </section>
   <section class="band shots">
     <h2 id="shotsTitle"></h2>
@@ -58,7 +59,7 @@
     <a href="https://github.com/Velsimir">GitHub</a>
   </nav>
 </footer>
-<noscript><p class="band"><a href="scrap-pop/">Play SCRAP POP</a></p></noscript>
+<noscript><p class="band"><a href="scrap-pop/">Play SCRAP POP</a> <a href="damka/">Play DAMKA</a></p></noscript>
 <script src="games.js"></script>
 <script src="main.js"></script>
 </body>

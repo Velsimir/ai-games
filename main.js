@@ -1,11 +1,14 @@
 {
+  const GAMES = window.GAMES;
   const TEXT = {
     en: {
       role: 'Unity Developer',
       h1: 'Games I build with AI agents',
       lead: 'This is a portfolio of browser games. I choose the mechanic, the style and what gets cut. Claude Code agents write the code, models and effects from my plans, and I play every build and send it back until it feels right.',
       agents: 'See examples of my agents and skills on GitHub',
-      moreGames: 'More games',
+      games: 'Games',
+      prev: 'Previous game',
+      next: 'Next game',
       how: 'How a game gets made',
       agentsBtn: 'Agents and skills on GitHub',
       agentsNote: 'The open part of my library for Claude Code: agents, skills and the knowledge bases they read.',
@@ -26,7 +29,9 @@
       h1: 'Игры, которые я делаю с ИИ\u2060-\u2060агентами',
       lead: 'Это портфолио браузерных игр. Я выбираю механику, стиль и то, что надо вырезать. Агенты Claude Code пишут код, модели и эффекты по моим планам, а я играю в каждую сборку и возвращаю её на доработку, пока не станет хорошо.',
       agents: 'Примеры моих агентов и скиллов на GitHub',
-      moreGames: 'Другие игры',
+      games: 'Игры',
+      prev: 'Предыдущая игра',
+      next: 'Следующая игра',
       how: 'Как делается игра',
       agentsBtn: 'Агенты и скиллы на GitHub',
       agentsNote: 'Открытая часть моей библиотеки для Claude Code: агенты, скиллы и базы знаний, которые они читают.',
@@ -87,13 +92,20 @@
     }
     const facts = make('ul', 'facts');
     game.facts[lang].forEach((f) => facts.append(make('li', '', f)));
-    panel.append(make('h2', '', game.title), buttons, make('p', '', game.pitch[lang]), facts);
+    const title = make('h2', '', game.name ? game.name[lang] : game.title);
+    if (game.logo) {
+      const mark = make('img');
+      Object.assign(mark, { src: game.logo[lang], alt: title.textContent });
+      title.className = 'mark';
+      title.replaceChildren(mark);
+    }
+    panel.append(title, buttons, make('p', '', game.pitch[lang]), facts);
     box.append(screen(game), panel);
     return box;
   }
 
   function details(game, lang) {
-    document.getElementById('shotsTitle').textContent = TEXT[lang].inside + game.title;
+    document.getElementById('shotsTitle').textContent = game.inside ? game.inside[lang] : TEXT[lang].inside + game.title;
     const frames = document.getElementById('frames');
     frames.replaceChildren(...game.shots.map((s) => {
       const f = make('figure');
@@ -112,15 +124,73 @@
     frames.after(keys, make('p', 'phone', game.phone[lang]));
   }
 
+  let tongue = 'en';
+  let at = Math.max(0, GAMES.findIndex((g) => '#' + g.id === location.hash));
+
+  function show(step) {
+    at = (at + step + GAMES.length) % GAMES.length;
+    const game = GAMES[at], root = document.documentElement, box = card(game, tongue);
+    root.dataset.game = game.id;
+    document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--page').trim();
+    if (step && !calm) box.classList.add(step > 0 ? 'from-right' : 'from-left');
+    document.getElementById('featured').replaceChildren(box);
+    document.getElementById('dots').replaceChildren(...GAMES.map((g, i) => {
+      const dot = make('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', g.name ? g.name[tongue] : g.title);
+      dot.setAttribute('aria-pressed', String(i === at));
+      dot.addEventListener('click', () => { if (i !== at) turn(i - at); });
+      return dot;
+    }));
+    details(game, tongue);
+    place();
+  }
+
+  function place() {
+    const s = document.querySelector('#featured .screen');
+    document.querySelectorAll('.turn').forEach((b) => { b.style.top = 5 + (s.offsetHeight - b.offsetHeight) / 2 + 'px'; });
+  }
+  addEventListener('resize', place);
+
+  function turn(step) {
+    show(step);
+    history.replaceState(null, '', '#' + GAMES[at].id);
+  }
+
+  const deck = document.getElementById('deck');
+  const many = GAMES.length > 1;
+  deck.classList.toggle('single', !many);
+  if (many) {
+    document.getElementById('prev').addEventListener('click', () => turn(-1));
+    document.getElementById('next').addEventListener('click', () => turn(1));
+    deck.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') turn(-1);
+      if (e.key === 'ArrowRight') turn(1);
+    });
+    let from = null;
+    deck.addEventListener('touchstart', (e) => { from = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+    deck.addEventListener('touchend', (e) => {
+      if (!from) return;
+      const dx = e.changedTouches[0].clientX - from[0], dy = e.changedTouches[0].clientY - from[1];
+      from = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.8) turn(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    addEventListener('hashchange', () => {
+      const i = GAMES.findIndex((g) => '#' + g.id === location.hash);
+      if (i >= 0 && i !== at) show(i - at);
+    });
+    addEventListener('load', () => GAMES.forEach((g) => { new Image().src = g.poster; }));
+  }
+
   function draw(lang) {
-    const t = TEXT[lang], [first, ...rest] = window.GAMES;
+    const t = TEXT[lang];
+    tongue = lang;
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-t]').forEach((n) => { n.textContent = t[n.dataset.t]; });
     ['en', 'ru'].forEach((l) => document.getElementById(l).setAttribute('aria-pressed', String(l === lang)));
-    document.getElementById('featured').replaceChildren(card(first, lang));
-    document.getElementById('more').hidden = rest.length === 0;
-    document.getElementById('grid').replaceChildren(...rest.map((g) => card(g, lang)));
-    details(first, lang);
+    document.getElementById('deck').setAttribute('aria-label', t.games);
+    ['prev', 'next'].forEach((id) => document.getElementById(id).setAttribute('aria-label', t[id]));
+    show(0);
     document.getElementById('steps').replaceChildren(...t.steps.map(([h, p, loop]) => {
       const li = make('li');
       li.append(make('h3', '', h), make('p', '', p));
@@ -132,6 +202,7 @@
   ['en', 'ru'].forEach((l) => document.getElementById(l).addEventListener('click', () => {
     store.set('ai-games-lang', l);
     store.set('rmf-lang', l);
+    store.set('damka.lang', l);
     draw(l);
   }));
   const saved = store.get('ai-games-lang');
