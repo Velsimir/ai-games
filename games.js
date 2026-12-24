@@ -33,6 +33,7 @@ window.GAMES = [
     inside: { en: 'Inside DAMKA', ru: 'Что внутри «Дамки»' },
     logo: { en: 'damka/art/ui/logo-en.webp', ru: 'damka/art/ui/logo-ru.webp' },
     play: 'damka/',
+    itch: 'https://velsimir.itch.io/damka',
     poster: 'media/damka/poster.jpg',
     video: 'media/damka/gameplay.mp4',
     pitch: {
