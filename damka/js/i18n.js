@@ -5,7 +5,9 @@ const RU = {
   l_full: 'Башня полна!', m_full: 'Больше 10 шашек не влезет. Ещё 3 фигуры — и она рухнет. Зажми и стреляй в босса', l_volley: 'Уйди с красного', m_volley: 'Цифра — через сколько твоих ходов удар', l_bonus: 'Зажми на клетке ×3', m_bonus: 'Отсюда шашки бьют втрое сильнее', l_pawn: 'Обойди злую пешку', m_pawn: 'Она бьёт красные клетки перед собой',
   l_stamp: 'Уйди с красного', m_stamp: 'Цифра — через сколько твоих ходов прыгнет конь', l_hole: 'Обойди дыру', m_hole: 'Провалишься — потеряешь 2 шашки', l_shield: 'Съешь пешку щита', m_shield: 'Пока щит цел, босса не пробить', l_wall: 'Сверни в сторону', m_wall: 'За фигурой ладья: приземлиться некуда',
   s_move: 'Смени сторону', s_capture: 'Съешь фигуру', s_shoot: 'Выстрели в босса', s_volley: 'Спасись от удара', s_bonus: 'Выстрели с клетки ×3', s_pawn: 'Не попадись пешке', s_stamp: 'Спасись от коня', s_hole: 'Не упади в дыру', s_shield: 'Сломай щит', s_wall: 'Не врежься в ладью',
-  k_l_move: 'Нажми ← или →', k_l_shoot: 'Зажми пробел', k_l_release: 'Отпусти пробел!', k_l_bonus: 'Зажми пробел на ×3', k_m_hold: 'Зажми пробел',
+  k_l_move: 'Нажми ← или →', k_l_shoot: 'Зажми пробел', k_l_release: 'Отпусти пробел!', k_l_bonus: 'Зажми пробел на ×3', k_m_hold: 'Зажми пробел', space: 'ПРОБЕЛ',
+  k_m_full: 'Больше 10 шашек не влезет. Ещё 3 фигуры — и она рухнет. Зажми пробел и стреляй в босса',
+  p_l_move: 'Зажми и потяни мышь вбок', p_l_shoot: 'Зажми кнопку мыши', p_l_release: 'Отпусти кнопку!', p_l_bonus: 'Зажми кнопку на ×3', p_m_hold: 'Зажми кнопку мыши', p_m_full: 'Больше 10 шашек не влезет. Ещё 3 фигуры — и она рухнет. Зажми кнопку мыши и стреляй в босса',
   d_collapse: 'Доска ушла из-под ног', d_volley: 'Попал под удар босса', d_wall: 'Ударился в заслон', d_hole: 'Упал в дыру', d_pawn: 'Побила злая пешка', d_stamp: 'Раздавил конь'
 };
 const EN = {
@@ -15,7 +17,9 @@ const EN = {
   l_full: 'The tower is full!', m_full: 'It holds 10 discs. Take 3 more pieces and it falls. Hold to fire at the boss', l_volley: 'Leave the red tiles', m_volley: 'The number is how many of your moves are left', l_bonus: 'Hold on the ×3 tile', m_bonus: 'Discs hit three times harder from here', l_pawn: 'Go around the angry pawn', m_pawn: 'It hits the red tiles in front of it',
   l_stamp: 'Leave the red tiles', m_stamp: 'The Knight lands after that many of your moves', l_hole: 'Go around the hole', m_hole: 'Falling in costs 2 discs', l_shield: 'Take a shield pawn', m_shield: 'The boss is safe while the shield holds', l_wall: 'Turn aside', m_wall: 'A rook stands behind: no room to land',
   s_move: 'Change side', s_capture: 'Take the piece', s_shoot: 'Fire at the boss', s_volley: 'Dodge the strike', s_bonus: 'Fire from the ×3 tile', s_pawn: 'Stay clear of the pawn', s_stamp: 'Dodge the Knight', s_hole: 'Stay out of the hole', s_shield: 'Break the shield', s_wall: 'Do not hit the rook',
-  k_l_move: 'Press ← or →', k_l_shoot: 'Hold Space', k_l_release: 'Release Space!', k_l_bonus: 'Hold Space on ×3', k_m_hold: 'Hold Space',
+  k_l_move: 'Press ← or →', k_l_shoot: 'Hold Space', k_l_release: 'Release Space!', k_l_bonus: 'Hold Space on ×3', k_m_hold: 'Hold Space', space: 'SPACE',
+  k_m_full: 'It holds 10 discs. Take 3 more pieces and it falls. Hold Space to fire at the boss',
+  p_l_move: 'Hold and drag the mouse sideways', p_l_shoot: 'Hold the mouse button', p_l_release: 'Release the button!', p_l_bonus: 'Hold the button on ×3', p_m_hold: 'Hold the mouse button', p_m_full: 'It holds 10 discs. Take 3 more pieces and it falls. Hold the mouse button to fire at the boss',
   d_collapse: 'The board fell away', d_volley: 'Hit by the boss', d_wall: 'Ran into a wall', d_hole: 'Fell into a hole', d_pawn: 'Beaten by an angry pawn', d_stamp: 'Crushed by the Knight'
 };
 let lang = 'en';

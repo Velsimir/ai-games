@@ -91,6 +91,8 @@ function frame(dt) {
     $('end').hidden = false;
   }
   view.sync(game, dt);
+  const p = input.press;
+  if (p && !p.isKey && app.pointer === 'mouse' && (p.swiped || p.hold)) hud.mode = 'mouse';
   hud.draw(game, view, input, view.t);
   sound.setRumble(game.standing && !game.dead ? Math.min(0.9, (1 - game.gap / 3.2) * 1.1) : 0);
   view.render();
@@ -127,6 +129,8 @@ stage.addEventListener('pointerdown', (e) => {
   if (e.button > 0) return;
   e.preventDefault();
   sound.unlock();
+  app.pointer = e.pointerType;
+  if (e.pointerType !== 'mouse') hud.mode = 'touch';
   if (app.bot) return;
   if (game.dead) { app.tapped = game.dead.t > 0.35; return; }
   begin();
@@ -161,6 +165,7 @@ addEventListener('keydown', (e) => {
   if (e.code === 'Escape' || e.code === 'KeyP') { if (app.paused) resume(); else pause(); return; }
   if (app.bot || (!KEYS[e.code] && e.code !== 'Space')) return;
   e.preventDefault();
+  hud.mode = 'keys';
   if (app.paused) return;
   if (game.dead) { if (game.dead.t > 0.35) restart(); return; }
   begin();
@@ -173,7 +178,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { pau
 
 const click = (id, f) => $(id).addEventListener('click', (e) => { e.stopPropagation(); e.currentTarget.blur(); sound.unlock(); sound.play({ k: 'ui' }); f(); });
 const showSound = () => { $('bsound').classList.toggle('off', !sound.on); $('bsound').setAttribute('aria-pressed', sound.on); $('psound').classList.toggle('off', !sound.on); };
-const texts = () => { document.documentElement.lang = getLang(); hud.texts(); document.title = t('title'); $('logo').src = `art/ui/logo-${getLang()}.webp`; $('logo').alt = t('title'); $('go').textContent = t(matchMedia('(hover:hover) and (pointer:fine)').matches ? 'startKey' : 'start'); $('tbest').textContent = app.best ? `${t('best')} ${app.best}` : ''; $('bpause').setAttribute('aria-label', t('pause')); $('bsound').setAttribute('aria-label', t('sound')); };
+const texts = () => { document.documentElement.lang = getLang(); hud.texts(); document.title = t('title'); $('logo').src = `art/ui/logo-${getLang()}.webp`; $('logo').alt = t('title'); $('go').textContent = t(hud.mode === 'touch' ? 'start' : 'startKey'); $('tbest').textContent = app.best ? `${t('best')} ${app.best}` : ''; $('bpause').setAttribute('aria-label', t('pause')); $('bsound').setAttribute('aria-label', t('sound')); };
 click('bpause', pause);
 click('bsound', () => { sound.toggle(); showSound(); });
 click('psound', () => { sound.toggle(); showSound(); });
@@ -189,3 +194,4 @@ size();
 texts();
 showSound();
 view.renderer.compile(view.scene, view.cam);
+window.focus();

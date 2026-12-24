@@ -10,7 +10,7 @@ export class Hud {
     this.x = canvas.getContext('2d');
     this.dirty = true;
     this.trail = [];
-    this.keys = matchMedia('(hover:hover) and (pointer:fine)').matches;
+    this.mode = matchMedia('(hover:hover) and (pointer:fine)').matches ? 'keys' : 'touch';
   }
   resize(w, h, dpr) {
     this.w = w;
@@ -120,12 +120,13 @@ export class Hud {
     this.words(t('n_shoot'), g.hero.over >= CFG.overMax - 1 ? t('n_fall') : this.say('m_hold'), view.land, '#ffcf1a');
     this.gesture('hold', 0, (time * 0.55) % 1, view.land, 0);
   }
-  say(k) { const s = this.keys && t('k_' + k); return s && s !== 'k_' + k ? s : t(k); }
+  say(k) { const q = { keys: 'k_', mouse: 'p_' }[this.mode] + k, s = t(q); return s === q ? t(k) : s; }
+  big(land) { return land ? clamp(this.h / 540, 1, 2) : clamp(this.w / 520, 1, 1.5); }
   words(big, small, land, color = '#fff') {
-    const c = this.x, w = this.w, h = this.h, y = land ? h * 0.44 : h * 0.34, max = land ? Math.min(w * 0.6, 620) : w * 0.92, z = land ? 27 : 32;
+    const c = this.x, w = this.w, h = this.h, y = land ? h * 0.44 : h * 0.34, q = this.big(land), max = land ? Math.min(w * 0.6, 620 * q) : w * 0.92, z = (land ? 27 : 32) * q;
     c.font = `700 ${z}px ${FONT}`;
     this.text(big, w / 2, y, Math.min(z, (z * max) / c.measureText(big).width), color);
-    return small ? this.wrap(small, w / 2, y + z * 0.98, land ? 17 : 19, max) : y + z * 0.5;
+    return small ? this.wrap(small, w / 2, y + z * 0.98, (land ? 17 : 19) * q, max) : y + z * 0.5;
   }
   lesson(L, g, view, time) {
     const c = this.x, w = this.w, h = this.h, land = view.land, act = L.st === 'act', holding = act && g.input.holding, tip = L.hint && !holding, dim = Math.min(1, L.t / 0.3) * (tip ? 0.5 : 0), H = g.hero;
@@ -167,7 +168,51 @@ export class Hud {
     c.globalAlpha = 1;
     if (tip) this.gesture(L.need, L.side, view.beatAt(L), land, g.real - L.wrong < 0.4 ? Math.sin((g.real - L.wrong) * 50) * 9 : 0);
   }
+  cap(x, y, w, h, label, lit, down) {
+    const c = this.x, dy = down ? 7 : 0;
+    c.lineWidth = 4;
+    c.lineJoin = 'round';
+    c.strokeStyle = '#0c1028';
+    c.fillStyle = lit === '#fff' ? '#9fb0d8' : lit === '#6dff9d' ? '#22a45a' : '#b98a00';
+    c.beginPath();
+    c.roundRect(x - w / 2, y - h / 2 + 9, w, h, 12);
+    c.fill();
+    c.stroke();
+    c.fillStyle = lit;
+    c.beginPath();
+    c.roundRect(x - w / 2, y - h / 2 + dy, w, h, 12);
+    c.fill();
+    c.stroke();
+    c.fillStyle = '#14204f';
+    if (typeof label === 'string') {
+      c.font = `700 21px ${FONT}`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(label, x, y + dy + 1);
+      return;
+    }
+    c.strokeStyle = '#14204f';
+    c.lineWidth = 6;
+    c.lineCap = 'round';
+    c.beginPath();
+    c.moveTo(x - label * 13, y + dy);
+    c.lineTo(x + label * 13, y + dy);
+    c.moveTo(x + label * 3, y + dy - 10);
+    c.lineTo(x + label * 13, y + dy);
+    c.lineTo(x + label * 3, y + dy + 10);
+    c.stroke();
+  }
+  board(need, side, k, land, shake) {
+    const c = this.x, q = this.big(land);
+    c.save();
+    c.translate((land ? this.w * 0.81 : this.w / 2) + shake, land ? this.h * 0.63 : this.h * 0.86);
+    c.scale(q, q);
+    if (need === 'swipe') for (const s of [-1, 1]) this.cap(s * 37, 0, 62, 58, s, s === side ? '#6dff9d' : '#fff', s === side && k > 0.25 && k < 0.6);
+    else this.cap(0, 0, 210, 54, t('space'), '#ffcf1a', need === 'hold' ? k > 0.15 && k < 0.92 : k < 0.45);
+    c.restore();
+  }
   gesture(need, side, k, land, shake) {
+    if (this.mode === 'keys') { this.board(need, side, k, land, shake); return; }
     const c = this.x, bx = (land ? this.w * 0.81 : this.w / 2) + shake, y = land ? this.h * 0.63 : this.h * 0.86, reach = Math.min(land ? 72 : 90, this.w * 0.2);
     let x = bx, down = need === 'hold' ? k > 0.15 && k < 0.92 : k < 0.45;
     if (need === 'swipe') {
