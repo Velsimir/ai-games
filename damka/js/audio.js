@@ -7,7 +7,7 @@ const LOOPS = { music: 23.2258, rumble: 2.7 };
 const COMBO = [0, 3, 5, 7, 10, 12, 15, 17];
 const SHOT = [0, 0, 3, 3, 5, 5, 7, 7];
 const COUNT = { 2: [7, 1.5], 3: [3, 1.25], 4: [0, 1] };
-const DIP = { warn: [0.65, 0.6], strike: [0.5, 0.5], slam: [0.4, 0.7], hurt: [0.45, 0.6], crown: [0.5, 0.8], rage: [0.45, 1], crack: [0.55, 0.6], bossIn: [0.5, 0.9], bossDie: [0.18, 2.2] };
+const DIP = { warn: [0.65, 0.6], strike: [0.5, 0.5], slam: [0.4, 0.7], hurt: [0.45, 0.6], topple: [0.4, 0.8], crown: [0.5, 0.8], rage: [0.45, 1], crack: [0.55, 0.6], bossIn: [0.5, 0.9], bossDie: [0.18, 2.2] };
 const PER_NAME = 4, VOICES = 20;
 const semi = (n) => Math.pow(2, n / 12);
 
@@ -165,8 +165,8 @@ export class Sound {
   }
   mood(e) {
     const k = e.k;
-    if (k === 'start' || k === 'lesson' || k === 'lessonDone') this.base = 1;
-    else if (k === 'lessonOpen') this.base = 0.5;
+    if (k === 'start' || k === 'lessonRep' || k === 'lessonDone') this.base = 1;
+    else if (k === 'lesson') this.base = 0.5;
     else if (k === 'die') this.base = 0.12;
     else if (!DIP[k]) return;
     if (!this.ctx) return;
@@ -186,6 +186,9 @@ export class Sound {
     if (k === 'stand') return e.gold ? [['stand', 1, 1], ['gold', 1, 1]] : [['stand', 1, 1]];
     if (k === 'shot') return e.gold ? [['shot', semi(SHOT[e.n % 8]), 1], ['gold', 1, 0.5]] : [['shot', semi(SHOT[e.n % 8]), 1]];
     if (k === 'bossHit') return e.n > 1 ? [['bosshit', 1, 1], ['capnote', 0.5, 0.8]] : [['bosshit', j, 0.85]];
+    if (k === 'lessonRep') return [['lessonOpen', 1, 1]];
+    if (k === 'wobble') return [['countlast', semi(e.n * 3 - 3), 1.1], ['edge', 0.8, 1]];
+    if (k === 'topple') return [['hurt', 0.9, 0.9], ['shatter', 0.75, 1.2], ['bump', 0.8, 1]];
     if (k === 'goldMove') return [['gold', 1, 0.3]];
     if (k === 'count') {
       if (e.left <= 1) return [['countlast', 1, 1.2]];
@@ -260,6 +263,9 @@ export class Sound {
       uncrown: () => { this.china(hz(7), 0.14); this.china(hz(0), 0.14, 0.08); },
       lesson: () => { this.tone(500, 0.35, 0.18, { to: 160 }); },
       lessonOpen: () => { this.china(hz(7), 0.25); this.china(hz(12), 0.25, 0.09); },
+      lessonRep: () => { this.china(hz(7), 0.25); this.china(hz(12), 0.25, 0.09); },
+      wobble: () => { this.tone(300 + e.n * 90, 0.12, 0.2, { type: 'triangle', to: 220 }); },
+      topple: () => { this.tone(240, 0.3, 0.45, { type: 'sawtooth', to: 60 }); this.hiss(0.3, 0.5, 3800, { type: 'highpass' }); for (let i = 0; i < 5; i++) this.china(hz(SCALE[8 - i]), 0.14, i * 0.06); },
       lessonWrong: () => this.tone(180, 0.1, 0.16, { type: 'triangle', to: 150 }),
       lessonDone: () => { for (const [i, n] of [0, 7, 12].entries()) this.china(hz(n), 0.22, i * 0.06); },
       die: () => { this.tone(300, 0.9, 0.5, { type: 'sawtooth', to: 40 }); this.hiss(0.6, 0.6, 3000, { type: 'highpass', to: 900 }); for (let i = 0; i < 4; i++) this.china(hz(9 - i * 4), 0.16, 0.1 + i * 0.12); },

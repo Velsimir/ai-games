@@ -31,6 +31,7 @@ function begin() {
   app.title = false;
   view.gazeAt = null;
   view.title = false;
+  setTimeout(() => view.goal(game, t), 260);
   $('title').classList.add('bye');
   setTimeout(() => { $('title').hidden = true; }, 260);
 }
@@ -67,7 +68,7 @@ function dispatch() {
     view.on(e, game, t);
     sound.play(e);
     if (e.k === 'lessonDone') save('damka.lessons', done);
-    if ((e.k === 'hurt' || e.k === 'die' || e.k === 'bossDie' || e.k === 'capture') && navigator.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate(e.k === 'capture' ? 12 : e.k === 'bossDie' ? [60, 40, 120] : 70);
+    if ((e.k === 'hurt' || e.k === 'die' || e.k === 'bossDie' || e.k === 'capture' || e.k === 'topple') && navigator.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate(e.k === 'capture' ? 12 : e.k === 'bossDie' ? [60, 40, 120] : 70);
   }
 }
 function idle(dt) {
@@ -90,7 +91,7 @@ function frame(dt) {
     $('end').hidden = false;
   }
   view.sync(game, dt);
-    hud.draw(game, view, input, view.t);
+  hud.draw(game, view, input, view.t);
   sound.setRumble(game.standing && !game.dead ? Math.min(0.9, (1 - game.gap / 3.2) * 1.1) : 0);
   view.render();
 }

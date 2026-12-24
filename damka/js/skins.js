@@ -54,7 +54,7 @@ export const marks = (d) => ({
   bonus: paint(256, 256, (x) => {
     slab(x, d.good[0], d.soft);
     x.fillStyle = d.good[1];
-    x.font = '700 170px Bahnschrift,"Arial Narrow",sans-serif';
+    x.font = '700 170px "Exo 2",Bahnschrift,"Arial Narrow",sans-serif';
     x.textAlign = 'center';
     x.textBaseline = 'middle';
     x.fillText('×3', 128, 138);

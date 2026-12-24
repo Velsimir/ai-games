@@ -119,6 +119,17 @@ export class View {
     this.discPop = new Float32Array(CFG.maxDiscs);
     this.head = new THREE.Mesh(GEO.checker, this.meM);
     this.head.castShadow = true;
+    const veil = (color, opacity) => new THREE.MeshStandardMaterial({ color, transparent: true, opacity, roughness: 0.4 });
+    this.ghost = new THREE.Group();
+    this.ghostHead = new THREE.Mesh(GEO.checker, veil(S.me, 0.62));
+    this.ghostDiscs = new THREE.InstancedMesh(GEO.checker, veil('#ffffff', 0.5), CFG.maxDiscs);
+    this.ghostDiscs.frustumCulled = false;
+    this.ghost.add(this.ghostDiscs, this.ghostHead);
+    this.ghost.visible = false;
+    this.scene.add(this.ghost);
+    this.fallen = [];
+    this.drop = this.inst(GEO.checker, mat('disc'), 8, true);
+    this.sway = 0;
     this.crown = new THREE.Mesh(GEO.crown, this.goldM);
     this.crown.scale.setScalar(1.15);
     this.me.add(this.discs, this.head, this.crown);
@@ -159,12 +170,16 @@ export class View {
     this.pain = 0;
     this.meHide = false;
     this.smash?.stop();
+    this.fallen.length = 0;
+    this.sway = 0;
   }
+  goal(g, t) { if (g.boss.n === 1 && !this.title) this.pop({ s: t('goal'), z: 46, m: 1.7, c: '#ffe25a', mid: 1 }); }
+  beatAt(L) { return ((L.t - 0.3) * 0.5) % 1; }
   shake(v) { this.trauma = Math.min(1, this.trauma + v); }
   pop(o) { this.pops.push({ l: o.m, ...o }); if (this.pops.length > 14) this.pops.shift(); }
   on(e, g, t) {
     const f = this.shards, x = (e.a ?? 0) - 3.5, z = -(e.u ?? 0), B = this.bossPos;
-    if (e.k === 'start') this.reset(g);
+    if (e.k === 'start') { this.reset(g); this.goal(g, t); }
     if (e.k === 'land') {
       this.thud(e.a, e.u, e.king ? 0.34 : 0.24, e.king ? 1.25 : 1);
       this.shake(e.king ? 0.3 : 0.2);
@@ -176,7 +191,21 @@ export class View {
       this.shake(e.king ? 0.14 : 0.36 + Math.min(e.combo, 10) * 0.018);
       this.thud(e.a, e.u, e.king ? 0.2 : 0.4, e.king ? 0.4 : 0.9);
       if (e.gain) { this.discPop[Math.max(0, g.hero.discs - 1)] = 1; this.pop({ a: e.a, u: e.u, s: '+1', z: 26 + Math.min(20, e.combo * 2), m: 0.6, c: '#ffffff' }); }
-      else if (!e.king) this.pop({ a: e.a, u: e.u, s: t('full'), z: 20, m: 0.5, c: '#ffe25a' });
+      else if (!e.king && !e.over) this.pop({ a: e.a, u: e.u, s: t('full'), z: 20, m: 0.5, c: '#ffe25a' });
+    }
+    if (e.k === 'lessonRep') this.pop({ s: t('right'), z: 40, m: 0.9, c: '#6dff9d', mid: 1 });
+    if (e.k === 'lessonDone') this.pop({ s: t('gotit'), z: 40, m: 0.9, c: '#6dff9d', mid: 1 });
+    if (e.k === 'wobble') { this.shake(0.12 + e.n * 0.08); if (e.n === 1) this.pop({ w: [x, 2.7, z], s: t('wobble'), z: 26, m: 1, c: '#ffe25a' }); }
+    if (e.k === 'topple') {
+      const side = Math.sin(this.t * 7) > 0 ? 1 : -1, H = Math.min(0.245, 1.65 / CFG.maxDiscs);
+      this.bosses[this.cur].eye.joy = 1;
+      this.pain = 0.5;
+      this.shake(0.6);
+      this.sqv += 40;
+      f.burst(x, 0.8, z, 26, 4.4, S.shards, 1);
+      for (let i = 0; i < e.n; i++) this.fallen.push({ p: [x + side * 0.12 * i, (CFG.overLeft + i) * H + 0.3, z], v: [side * (1.4 + i * 0.5), 2.2 + i * 0.35, 0.6 - Math.random() * 1.6], r: 0, w: side * (5 + i * 1.3), t: 0 });
+      this.pop({ a: e.a, u: e.u, s: '−' + e.n, z: 44, m: 0.9, c: '#ff5a5a' });
+      this.pop({ s: t('topple'), z: 38, m: 1.3, c: '#ff8a7a', mid: 1 });
     }
     if (e.k === 'shatter') f.burst(x, 0.1, z, 12, 3.4);
     if (e.k === 'shot') { this.sqv += 16; this.shake(e.gold ? 0.16 : 0.09); f.burst(x, 0.2, z, 4, 2, [S.gold, '#fff'], 0.7); }
@@ -280,6 +309,8 @@ export class View {
     this.marks(g);
     this.pieces(g);
     this.heroPose(g);
+    this.tumble(dt * calm);
+    this.shade(g);
     this.boss(g, dt);
     this.camera();
     S.frame?.(this, g, dt);
@@ -424,15 +455,17 @@ export class View {
     this.me.position.set(h.x - 3.5, y, -h.z);
     this.me.scale.set(wide, stretch, wide);
     this.me.rotation.z = -this.poke * 0.1;
+    this.sway = lerp(this.sway, g.brim() && !g.standing ? [0.09, 0.24, 0.46][h.over] || 0.46 : 0, 0.12);
+    const off = (j) => -this.lean * 0.0014 * j * j + Math.sin(this.t * 7.5 - j * 0.14) * this.sway * Math.pow(j / CFG.maxDiscs, 1.5);
     for (let j = 0; j < CFG.maxDiscs; j++) {
       this.discPop[j] = Math.max(0, this.discPop[j] - 0.07);
       if (j >= N) { this.discs.setMatrixAt(j, ZERO); continue; }
       const p = 1 + this.discPop[j] * 0.45;
-      M.compose(P.set(-this.lean * 0.0035 * j * j * 0.4, j * H, 0), ID, V.set(0.96 * p, DY, 0.96 * p));
+      M.compose(P.set(off(j), j * H, 0), ID, V.set(0.96 * p, DY, 0.96 * p));
       this.discs.setMatrixAt(j, M);
     }
     this.discs.instanceMatrix.needsUpdate = true;
-    this.head.position.set(-this.lean * 0.0035 * N * N * 0.4, N * H, 0);
+    this.head.position.set(off(N), N * H, 0);
     this.head.material = this.meM;
     this.head.scale.set(1.08, 1.3, 1.08);
     this.crown.visible = g.king;
@@ -448,6 +481,31 @@ export class View {
       if (Math.random() < (q.gold ? 0.7 : 0.35)) this.shards.burst(P.x, P.y, P.z, 1, 0.6, [S.gold, '#fff3b0'], 0.6);
     }
     this.seal(this.fly, n);
+  }
+  tumble(dt) {
+    let n = 0;
+    for (const q of this.fallen) {
+      q.t += dt;
+      q.r += q.w * dt;
+      q.v[1] -= 17 * dt;
+      for (const i of [0, 1, 2]) q.p[i] += q.v[i] * dt;
+      if (q.p[1] < 0.12 && q.v[1] < 0 && Math.abs(q.p[0]) < 4) { q.p[1] = 0.12; q.v[1] *= -0.42; q.w *= 0.6; }
+      M.compose(P.set(...q.p), Q.setFromEuler(E.set(0, 0, -q.r)), V.setScalar(clamp((1.5 - q.t) / 0.3, 0, 1)));
+      if (n < 8) this.drop.setMatrixAt(n++, M);
+    }
+    this.fallen = this.fallen.filter((q) => q.t < 1.5);
+    this.seal(this.drop, n);
+  }
+  shade(g) {
+    const L = g.lessons.cur, k = L?.to && L.hint && L.t > 0.3 ? this.beatAt(L) : -1, f = clamp((k - 0.3) / 0.32, 0, 1);
+    this.ghost.visible = k > 0.24 && k < 0.92;
+    if (!this.ghost.visible) return;
+    const N = g.hero.discs, H = Math.min(0.245, 1.65 / Math.max(1, N)), far = Math.abs(L.to[0] - L.from[0]) > 1;
+    this.ghost.position.set(lerp(L.from[0], L.to[0], f) - 3.5, Math.sin(f * Math.PI) * (far ? 1.75 : 0.95), -lerp(L.from[1], L.to[1], f));
+    for (let j = 0; j < CFG.maxDiscs; j++) this.ghostDiscs.setMatrixAt(j, j < N ? M.compose(P.set(0, j * H, 0), ID, V.set(0.96, (1.15 * H) / 0.245, 0.96)) : ZERO);
+    this.ghostDiscs.instanceMatrix.needsUpdate = true;
+    this.ghostHead.position.y = N * H;
+    this.ghostHead.scale.set(1.08, 1.3, 1.08);
   }
   dress(b, n) {
     if (b.n === n) return;

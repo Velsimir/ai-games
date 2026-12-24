@@ -7,9 +7,11 @@
 <title>Damka</title>
 <link rel="icon" href="art/ui/icon-192.png"><link rel="apple-touch-icon" href="art/ui/icon-192.png">
 <style>
+@font-face{font-family:"Exo 2";font-weight:700;font-display:swap;src:url(art/font/exo2-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Exo 2";font-weight:700;font-display:swap;src:url(art/font/exo2-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--ink:#101a44;--gold:#ffcf1a;--hot:#ff3040;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#a9c3ea;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font:700 15px/1.15 Bahnschrift,"Arial Narrow","Roboto Condensed",sans-serif;color:#fff}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#a9c3ea;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font:700 15px/1.15 "Exo 2",Bahnschrift,"Arial Narrow","Roboto Condensed",sans-serif;color:#fff}
 #gl,#hud,#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #hud{pointer-events:none}
 .btn{position:fixed;width:46px;height:46px;border:3px solid #1f43bd;border-radius:50%;background:radial-gradient(circle at 50% 30%,#fff 40%,#dbe6fa);padding:8px;cursor:pointer;touch-action:manipulation;box-shadow:0 0 0 3px #f7faff,0 4px 0 3px rgba(11,20,64,.45)}
@@ -66,6 +68,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <button class="btn" id="bpause"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg></button>
 <div class="panel" id="pause" hidden><div class="card"><h1 data-t="pause"></h1><button class="go" id="resume" data-t="resume"></button><button id="again" data-t="again"></button><button class="quiet" id="relearn" data-t="relearn"></button><div class="pair"><button class="quiet" id="psound" data-t="sound"></button><button class="quiet" id="plang" data-t="lang"></button></div><div id="note"></div></div></div>
 <div class="panel" id="end" hidden><div class="card"><div id="why"></div><div id="escore"></div><div id="ebest"></div><div id="stats"></div><button class="go" id="tap" data-t="tap"></button><button class="quiet" id="relearn2" data-t="relearn"></button></div></div>
-<script type="module" src="js/main.js"></script>
+<script type="module">
+const font = document.fonts.load('700 20px "Exo 2"', 'Дамка Damka 0123456789×−').catch(() => 0);
+await Promise.race([font, new Promise((ok) => setTimeout(ok, 2500))]);
+await import('./js/main.js');
+</script>
 </body>
 </html>

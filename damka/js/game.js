@@ -28,7 +28,8 @@ export class Game {
     this.speed = 1;
     this.stop = 0;
     this.slow = 0;
-    this.hero = { a: 3, u: 1, x: 3, z: 1, y: 0, d: 1, want: 0, hop: null, discs: 0, safe: 0, fall: 0 };
+    this.hero = { a: 3, u: 1, x: 3, z: 1, y: 0, d: 1, want: 0, hop: null, discs: 0, over: 0, safe: 0, fall: 0 };
+    this.nag = 0;
     this.heat = CFG.heatStart;
     this.king = false;
     this.kingT = 0;
@@ -130,6 +131,7 @@ export class Game {
     this.input.quick = this.onGold();
     this.input.tick(rdt);
     this.lessons.tick(rdt);
+    this.nag = this.brim() && !this.standing && !this.dead ? this.nag + rdt : 0;
     if (this.dead) { this.dead.t += rdt; return; }
     if (this.stop > 0) { this.stop -= rdt; return; }
     let dt = rdt * this.speed;
@@ -177,11 +179,14 @@ export class Game {
     if (this.boss.hp - this.shots.reduce((s, q) => s + q.dmg, 0) <= 0 && !this.shieldUp()) return;
     if (!h.discs) { this.fireT = 0.4; this.emit('empty'); return; }
     h.discs--;
+    h.over = 0;
     this.fired++;
     this.shots.push({ t: 0, a: h.a, u: h.u, dmg: mult, gold, side: this.rnd() * 2 - 1 });
     this.emit('shot', { a: h.a, u: h.u, gold, n: this.fired });
     this.lessons.shot();
   }
+  brim() { return this.hero.discs >= CFG.maxDiscs && !!this.done.full && this.lessons.canShoot() && !this.lessons.busy() && !this.king && !this.boss.swap && !this.shieldUp(); }
+  nagging() { return this.nag > CFG.nagWords || (this.nag > 0 && this.hero.over >= CFG.overMax - 1); }
   shieldUp() { return !!this.board.shield; }
   tickShots(dt) {
     for (const q of [...this.shots]) {
@@ -281,8 +286,20 @@ export class Game {
     if (gain) { h.discs++; if (this.king) this.kingGot++; }
     this.score += 10 * Math.min(10, this.combo);
     this.stop = this.king ? 0.02 : Math.min(0.095, 0.06 + this.combo * 0.004);
-    this.emit('capture', { a: f.a, u: f.u, type: f.type, combo: this.combo, gain, king: this.king });
+    this.emit('capture', { a: f.a, u: f.u, type: f.type, combo: this.combo, gain, king: this.king, over: !gain && this.brim() });
+    if (!gain && this.brim()) this.overload();
     if (f.shield) this.breakShield(f);
+  }
+  overload() {
+    const h = this.hero;
+    if (++h.over < CFG.overMax) { this.emit('wobble', { n: h.over, a: h.x, u: h.z }); return; }
+    const n = h.discs - CFG.overLeft;
+    h.discs = CFG.overLeft;
+    h.over = 0;
+    this.combo = 0;
+    this.stop = 0.14;
+    this.stats.toppled = (this.stats.toppled || 0) + 1;
+    this.emit('topple', { n, a: h.x, u: h.z });
   }
   breakShield(f) {
     const s = this.board.shield;
@@ -298,6 +315,7 @@ export class Game {
     if (h.discs <= 0) { this.die(why); return; }
     const lost = Math.min(n, h.discs);
     h.discs -= lost;
+    h.over = 0;
     h.safe = CFG.invulnerable;
     this.heat = Math.max(this.floor() * 0.7, this.heat * CFG.heatLoss);
     this.combo = 0;
@@ -315,6 +333,7 @@ export class Game {
     this.king = true;
     this.kingT = CFG.kingTime;
     this.kingGot = 0;
+    this.hero.over = 0;
     this.standing = false;
     this.wait = 0.05;
     this.input.kill();
@@ -396,8 +415,8 @@ export class Game {
   snapshot() {
     const h = this.hero;
     return {
-      seed: this.seed, time: +this.real.toFixed(2), boss: this.boss.n, bossName: bossOf(this.boss.n).t, hp: this.boss.hp, hpMax: bossHp(this.boss.n), discs: h.discs, a: h.a, u: h.u, x: +h.x.toFixed(2), y: +h.y.toFixed(2), dir: h.d, want: h.want,
-      heat: +this.heat.toFixed(3), tempo: +this.tempo().toFixed(2), speed: +this.speed.toFixed(3), score: this.score, king: this.king, standing: this.standing, gap: +this.gap.toFixed(2), attack: this.boss.atk?.type || null, left: this.boss.atk?.left ?? null, swap: !!this.boss.swap, lesson: this.lessons.cur ? { id: this.lessons.cur.id, st: this.lessons.cur.st, need: this.lessons.cur.need, side: this.lessons.cur.side } : null,
+      seed: this.seed, time: +this.real.toFixed(2), boss: this.boss.n, bossName: bossOf(this.boss.n).t, hp: this.boss.hp, hpMax: bossHp(this.boss.n), discs: h.discs, over: h.over, nag: +this.nag.toFixed(2), toppled: this.stats.toppled || 0, a: h.a, u: h.u, x: +h.x.toFixed(2), y: +h.y.toFixed(2), dir: h.d, want: h.want,
+      heat: +this.heat.toFixed(3), tempo: +this.tempo().toFixed(2), speed: +this.speed.toFixed(3), score: this.score, king: this.king, standing: this.standing, gap: +this.gap.toFixed(2), attack: this.boss.atk?.type || null, left: this.boss.atk?.left ?? null, swap: !!this.boss.swap, lesson: this.lessons.cur ? { id: this.lessons.cur.id, st: this.lessons.cur.st, need: this.lessons.cur.need, side: this.lessons.cur.side, rep: this.lessons.cur.rep, hint: this.lessons.cur.hint } : null,
       done: Object.keys(this.done).filter((k) => this.done[k]), shield: this.shieldUp(), foes: this.board.foes.size, holes: this.board.holes.size, gold: this.board.gold.size, dead: this.dead?.why || null, hurt: this.stats.hurt, bossAt: this.stats.bossAt
     };
   }

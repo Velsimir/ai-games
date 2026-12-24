@@ -11,7 +11,8 @@ export const CFG = {
   asideFrom: 11.5, asideTo: 17,
   bonusFrom: 5, bonusMult: 3, bonusCooldown: 3.5, bonusMissed: 1.2, bonusGrace: 0.32, holdDelayGold: 0.09, stampMult: 2,
   shieldEvery: 13,
-  lessonSpeed: 0.05, lessonIn: 0.3, lessonOut: 0.25, lessonLock: 2.2, lessonGap: 8, lessonGapFirst: 3.5,
+  lessonSpeed: 0.05, lessonIn: 0.3, lessonOut: 0.25, lessonHint: 3, lessonGap: 8, lessonGapFirst: 2.5, lessonGapGoal: 1.9, lessonGapSolo: 0.9,
+  overMax: 3, overLeft: 5, nagWords: 5,
   attackEvery: 2.6
 };
 export const BOSSES = [
@@ -24,7 +25,7 @@ export const BOSSES = [
 export const bossOf = (n) => BOSSES[(n - 1) % BOSSES.length];
 export const bossHp = (n) => (n <= BOSSES.length ? BOSSES[n - 1].hp : Math.round(BOSSES[4].hp * Math.pow(1.04, n - 5)));
 export const LESSONS = [
-  { id: 'move', boss: 1 }, { id: 'capture', boss: 1 }, { id: 'shoot', boss: 1 }, { id: 'release', boss: 1 },
+  { id: 'move', boss: 1 }, { id: 'capture', boss: 1 }, { id: 'shoot', boss: 1 }, { id: 'release', boss: 1 }, { id: 'full', boss: 1 },
   { id: 'volley', boss: 2 }, { id: 'bonus', boss: 2 },
   { id: 'pawn', boss: 3 },
   { id: 'stamp', boss: 4 }, { id: 'hole', boss: 4 },

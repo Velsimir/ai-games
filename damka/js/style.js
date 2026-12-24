@@ -84,7 +84,7 @@ export const TEX = { ...base, crack: [cracked(4), cracked(9)] };
 export const digits = (base, ink) => Object.fromEntries([1, 2, 3, 4, 5].map((n) => ['n' + n, paint(256, 256, (x) => {
   base(x);
   x.fillStyle = ink;
-  x.font = '700 214px Bahnschrift,"Arial Narrow",sans-serif';
+  x.font = '700 214px "Exo 2",Bahnschrift,"Arial Narrow",sans-serif';
   x.textAlign = 'center';
   x.textBaseline = 'middle';
   x.fillText(n, 128, 142);
@@ -118,7 +118,7 @@ export const MARK = {
     x.lineWidth = 10;
     x.strokeRect(26, 26, 204, 204);
     x.fillStyle = '#2b1700';
-    x.font = '700 150px Bahnschrift,"Arial Narrow",sans-serif';
+    x.font = '700 150px "Exo 2",Bahnschrift,"Arial Narrow",sans-serif';
     x.textAlign = 'center';
     x.textBaseline = 'middle';
     x.fillText('×3', 128, 138);
