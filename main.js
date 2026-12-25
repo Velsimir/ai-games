@@ -2,9 +2,9 @@
   const GAMES = window.GAMES;
   const TEXT = {
     en: {
-      role: 'Unity Developer',
+      role: 'AI Game Builder',
       h1: 'Games I build with AI agents',
-      lead: 'This is a portfolio of browser games. I choose the mechanic, the style and what gets cut. Claude Code agents write the code, models and effects from my plans, and I play every build and send it back until it feels right.',
+      lead: 'I come up with the mechanic, choose the style and decide what to cut. Claude Code agents write the code, models and effects. I play every build and send it back until it feels right.',
       agents: 'See examples of my agents and skills on GitHub',
       games: 'Games',
       prev: 'Previous game',
@@ -15,19 +15,28 @@
       foot: 'Want to talk about a game or a job?',
       play: 'Play',
       inside: 'Inside ',
+      made: 'How I made ',
+      before: 'Before',
+      after: 'After',
+      scope: 'This is the time to prototype the idea and find a mechanic worth playing. A full game takes many times longer.',
+      ads: 'Playable ads',
+      adsLead: 'I also build playable ads: short interactive versions of a game that people try right inside the ad. Mobile games I made them for:',
+      port: 'Need it on another engine?',
+      portText: 'Three.js is my fastest way to test an idea. I am ready to move any of these games to the engine your team works with, Unity included.',
+      rows: { me: 'What I decided', ai: 'What the agents did', test: 'How it was tested', cut: 'What I cut and why', tools: 'Tools' },
       steps: [
         ['Mix mechanics', 'I combine mechanics from different games, even ones that seem impossible to put together, and sketch the idea on plain shapes.'],
         ['Prototype on primitives', 'Agents build a playable version in Three.js. Cubes and spheres are enough to feel the core mechanic.'],
         ['Play it and decide', 'If it is fun, the game moves on. If not, I change the idea and we build again.', 'Not fun yet? Back to step 1'],
         ['Try different looks', 'Agents rebuild the prototype in several art styles with assets generated in code. The best one becomes a light MVP.'],
         ['Go to production', 'Game design agents calculate balance and lay out levels. Development continues in Three.js or moves to Unity, with art from artists or made in Gemini, Krea, Tripo and ComfyUI.'],
-        ['Measure and improve', 'The code is modular, so any mechanic, level or art set can be swapped at any stage. Analytics on each platform shows where players leave and what to fix.', 'Next iteration starts from the data']
+        ['Test and improve', 'Bots play the game to check the balance, automated tests catch broken rules, and I play on a real phone. The code is modular, so any mechanic, level or art set can be swapped at any stage.', 'Something feels off? Next iteration']
       ]
     },
     ru: {
-      role: 'Unity-разработчик',
+      role: 'AI Game Builder',
       h1: 'Игры, которые я делаю с ИИ\u2060-\u2060агентами',
-      lead: 'Это портфолио браузерных игр. Я выбираю механику, стиль и то, что надо вырезать. Агенты Claude Code пишут код, модели и эффекты по моим планам, а я играю в каждую сборку и возвращаю её на доработку, пока не станет хорошо.',
+      lead: 'Я придумываю механику, выбираю стиль и решаю, что вырезать. Агенты Claude Code пишут код, модели и эффекты. Я играю в каждую сборку и возвращаю её на доработку, пока не станет хорошо.',
       agents: 'Примеры моих агентов и скиллов на GitHub',
       games: 'Игры',
       prev: 'Предыдущая игра',
@@ -38,13 +47,22 @@
       foot: 'Хотите обсудить игру или работу?',
       play: 'Играть',
       inside: 'Что внутри ',
+      made: 'Как я сделал ',
+      before: 'Было',
+      after: 'Стало',
+      scope: 'Это время на прототип: проверить идею и найти интересную механику. Полноценная игра занимает кратно больше.',
+      ads: 'Плееблы',
+      adsLead: 'Ещё я делаю плееблы: короткие интерактивные версии игры, в которые играют прямо в рекламе. Мобильные игры, для которых я их собирал:',
+      port: 'Нужен другой движок?',
+      portText: 'На Three.js я быстрее всего проверяю идею. Готов перенести любую из этих игр на движок, с которым работает ваша команда, в том числе на Unity.',
+      rows: { me: 'Что решил я', ai: 'Что сделали агенты', test: 'Как проверяли', cut: 'Что вырезал и почему', tools: 'Инструменты' },
       steps: [
         ['Смешиваю механики', 'Беру механики из разных игр, даже те, что на первый взгляд несовместимы, и набрасываю идею на простых фигурах.'],
         ['Прототип на примитивах', 'Агенты собирают играбельную версию на Three.js. Кубов и сфер хватает, чтобы почувствовать главную механику.'],
         ['Играем и решаем', 'Если играть интересно, идём дальше. Если нет, меняю идею и собираем заново.', 'Не зацепило? Назад к шагу 1'],
         ['Примеряем стиль', 'Агенты пересобирают прототип в нескольких стилях на графике, созданной кодом. Лучший вариант становится лёгким MVP.'],
         ['Разработка', 'Агенты-геймдизайнеры считают баланс и собирают уровни. Игра остаётся на Three.js или переезжает на Unity, а графику делают художники или Gemini, Krea, Tripo и ComfyUI.'],
-        ['Измеряем и улучшаем', 'Код модульный, поэтому механику, уровень или графику можно заменить на любом этапе. Аналитика на площадках показывает, где игроки уходят и что исправить.', 'Данные запускают новую итерацию']
+        ['Проверяем и улучшаем', 'Боты проходят игру и проверяют баланс, автотесты ловят сломанные правила, а я играю на настоящем телефоне. Код модульный, поэтому механику, уровень или графику можно заменить на любом этапе.', 'Что-то не так? Новая итерация']
       ]
     }
   };
@@ -104,6 +122,27 @@
     return box;
   }
 
+  function made(game, lang) {
+    const t = TEXT[lang], c = game.made;
+    document.getElementById('madeTitle').textContent = game.how ? game.how[lang] : t.made + game.title;
+    document.getElementById('time').replaceChildren(make('b', '', c.time[lang]), make('span', '', t.scope));
+    document.getElementById('pair').replaceChildren(...['before', 'after'].map((k) => {
+      const f = make('figure');
+      const img = make('img');
+      Object.assign(img, { src: c[k].src, alt: c[k][lang], loading: 'lazy', width: 1280, height: 720 });
+      const cap = make('figcaption');
+      cap.append(make('b', '', t[k]), c[k][lang]);
+      f.append(img, cap);
+      return f;
+    }));
+    document.getElementById('turned').textContent = c.turned[lang];
+    document.getElementById('case').replaceChildren(...Object.keys(t.rows).map((k) => {
+      const d = make('div', k);
+      d.append(make('dt', '', t.rows[k]), make('dd', '', c[k][lang]));
+      return d;
+    }));
+  }
+
   function details(game, lang) {
     document.getElementById('shotsTitle').textContent = game.inside ? game.inside[lang] : TEXT[lang].inside + game.title;
     const frames = document.getElementById('frames');
@@ -142,6 +181,7 @@
       dot.addEventListener('click', () => { if (i !== at) turn(i - at); });
       return dot;
     }));
+    made(game, tongue);
     details(game, tongue);
     place();
   }
@@ -191,6 +231,13 @@
     document.getElementById('deck').setAttribute('aria-label', t.games);
     ['prev', 'next'].forEach((id) => document.getElementById(id).setAttribute('aria-label', t[id]));
     show(0);
+    document.getElementById('adsList').replaceChildren(...window.PLAYABLES.map(([name, url]) => {
+      const li = make('li');
+      const a = make('a', '', name);
+      a.href = url;
+      li.append(a);
+      return li;
+    }));
     document.getElementById('steps').replaceChildren(...t.steps.map(([h, p, loop]) => {
       const li = make('li');
       li.append(make('h3', '', h), make('p', '', p));

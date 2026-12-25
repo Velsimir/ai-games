@@ -11,7 +11,7 @@ Browser games I build with AI agents. Play them here: **https://velsimir.github.
 
 Every game goes through the same loop: mix mechanics, build a prototype on primitives, play it, try
 different art styles, then move to production in Three.js or Unity. If it is not fun, the loop starts
-again. The code is modular and platform analytics shows what to change next.
+again. Bots and automated tests check the balance, and the modular code makes any part easy to swap.
 
 Examples of my agents and skills: [unity-claude-agents](https://github.com/Velsimir/unity-claude-agents).
 
@@ -19,7 +19,7 @@ Examples of my agents and skills: [unity-claude-agents](https://github.com/Velsi
 
 1. Put the build in its own folder with `index.html` inside. Paths must be relative, libraries local.
 2. Put a poster, screenshots and a muted `gameplay.mp4` in `media/<game>/`.
-3. Add an entry to `games.js`. The first entry opens by default, the arrows switch between games, `#<id>` links to one.
+3. Add an entry to `games.js`. The `made` block holds the time, the before and after shots and who did what. The first entry opens by default, the arrows switch between games, `#<id>` links to one.
 4. Add its colours to `style.css` as `:root[data-game=<id>]`.
 
 To run it locally, serve the folder with any static server, for example `python -m http.server`.
