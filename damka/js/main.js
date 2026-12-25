@@ -8,6 +8,8 @@ import { CFG } from './cfg.js';
 import { ALL, useSkin } from './skins.js';
 import { LOOK } from './models.js';
 import { FX, KINDS } from './fx.js';
+import { LEVELS, Look } from './look.js';
+import { Quality } from './quality.js';
 
 const $ = (id) => document.getElementById(id), stage = $('stage'), root = document.documentElement;
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -24,6 +26,24 @@ if (KINDS[query.get('fx')]) FX.kind = query.get('fx');
 const input = new Input(), done = load('damka.lessons', {}), game = new Game(input, done), view = new View($('gl')), hud = new Hud($('hud')), sound = new Sound();
 Object.assign(app, { input, done, game, view, hud, sound, save });
 
+const tone = LEVELS.includes(query.get('look')) ? query.get('look') : !skin || skin.id === 'glaze' ? '' : 'off';
+view.look = new Look(view, tone || 'off');
+app.scale = 1;
+function probe() {
+  const R = view.renderer, gl = R.getContext(), px = new Uint8Array(4), wait = () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  view.look.set('full');
+  for (let i = 0; i < 6; i++) view.render();
+  wait();
+  const from = performance.now();
+  for (let i = 0; i < 6; i++) view.render();
+  wait();
+  return (performance.now() - from) / 6;
+}
+app.quality = tone ? null : new Quality({
+  saved: load('damka.gfx', null), desktop: matchMedia('(hover: hover) and (pointer: fine)').matches && !navigator.maxTouchPoints, probe,
+  store: (v) => save('damka.gfx', v),
+  apply: (q) => { view.look.set(q.look); app.scale = q.scale; if (app.size) size(); }
+});
 view.title = true;
 view.wide = 6;
 function begin() {
@@ -39,6 +59,7 @@ function restart(seed) {
   begin();
   $('end').hidden = true;
   app.ended = false;
+  app.quality?.edge();
   game.reset(seed);
   resume();
 }
@@ -68,6 +89,7 @@ function dispatch() {
     view.on(e, game, t);
     sound.play(e);
     if (e.k === 'lessonDone') save('damka.lessons', done);
+    if (e.k === 'bossDie') app.quality?.edge();
     if ((e.k === 'hurt' || e.k === 'die' || e.k === 'bossDie' || e.k === 'capture' || e.k === 'topple') && navigator.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate(e.k === 'capture' ? 12 : e.k === 'bossDie' ? [60, 40, 120] : 70);
   }
 }
@@ -104,11 +126,21 @@ function size() {
   const w = innerWidth, h = innerHeight;
   if (!w || !h) return;
   const d = Math.min(2, devicePixelRatio || 1);
-  view.resize(w, h, d);
+  view.resize(w, h, d * app.scale);
   hud.resize(w, h, d);
   hud.dirty = true;
   root.classList.toggle('land', w > h);
   app.size = [w, h, devicePixelRatio];
+}
+const gauge = query.has('fps') ? document.body.appendChild(document.createElement('div')) : null;
+if (gauge) gauge.style.cssText = 'position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);font:700 15px/1.35 monospace;text-align:center;white-space:pre;color:#fff;background:#0b1440cc;padding:5px 10px;border-radius:8px;pointer-events:none';
+let shown = 0;
+function meter(ms) {
+  shown += ms;
+  if (shown < 500) return;
+  shown = 0;
+  const f = app.frames.slice(-120).sort((a, b) => a - b), s = view.renderer.getPixelRatio();
+  gauge.textContent = `${Math.round(1000 / f[f.length >> 1])} FPS  худшие ${Math.round(f[Math.floor(f.length * 0.95)])} мс\n${view.look.level}  ×${s.toFixed(2)}  ${app.quality?.mode ?? 'adr'}${app.quality?.capped ? '  cap' : ''}`;
 }
 let last = performance.now();
 view.renderer.setAnimationLoop((now) => {
@@ -118,6 +150,8 @@ view.renderer.setAnimationLoop((now) => {
   app.frames.push(ms);
   if (app.frames.length > 240) app.frames.shift();
   if (!app.auto) return;
+  app.quality?.tick(ms, !app.paused && !app.title && !game.dead && !document.hidden);
+  if (gauge) meter(ms);
   if (app.paused) { frame(0); return; }
   const dt = Math.min(0.05, ms / 1000);
   for (let k = dt; k > 1e-6; k -= 1 / 60) step(Math.min(k, 1 / 60));
@@ -178,7 +212,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { pau
 
 const click = (id, f) => $(id).addEventListener('click', (e) => { e.stopPropagation(); e.currentTarget.blur(); sound.unlock(); sound.play({ k: 'ui' }); f(); });
 const showSound = () => { $('bsound').classList.toggle('off', !sound.on); $('bsound').setAttribute('aria-pressed', sound.on); $('psound').classList.toggle('off', !sound.on); };
-const texts = () => { document.documentElement.lang = getLang(); hud.texts(); document.title = t('title'); $('logo').src = `art/ui/logo-${getLang()}.webp`; $('logo').alt = t('title'); $('go').textContent = t(hud.mode === 'touch' ? 'start' : 'startKey'); $('tbest').textContent = app.best ? `${t('best')} ${app.best}` : ''; $('bpause').setAttribute('aria-label', t('pause')); $('bsound').setAttribute('aria-label', t('sound')); };
+const showGfx = () => { $('gfx').hidden = !app.quality; $('gfx').textContent = `${t('gfx')}: ${t(`gfx_${app.quality?.mode ?? 'auto'}`)}`; };
+const texts = () => { showGfx(); document.documentElement.lang = getLang(); hud.texts(); document.title = t('title'); $('logo').src = `art/ui/logo-${getLang()}.webp`; $('logo').alt = t('title'); $('go').textContent = t(hud.mode === 'touch' ? 'start' : 'startKey'); $('tbest').textContent = app.best ? `${t('best')} ${app.best}` : ''; $('bpause').setAttribute('aria-label', t('pause')); $('bsound').setAttribute('aria-label', t('sound')); };
 click('bpause', pause);
 click('bsound', () => { sound.toggle(); showSound(); });
 click('psound', () => { sound.toggle(); showSound(); });
@@ -186,6 +221,7 @@ click('resume', resume);
 click('again', () => restart());
 click('tap', () => restart());
 click('relearn', relearn);
+click('gfx', () => { app.quality.next(); showGfx(); });
 click('relearn2', relearn);
 click('plang', () => { setLang(getLang() === 'ru' ? 'en' : 'ru'); texts(); });
 $('end').addEventListener('pointerup', (e) => { if (!e.target.closest('button')) { sound.unlock(); restart(); } });

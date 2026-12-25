@@ -50,7 +50,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #dbg{position:fixed;left:50%;bottom:4px;transform:translateX(-50%);font-size:12px;pointer-events:none;color:var(--gold);text-shadow:0 0 3px #000}
 .land .card{width:min(600px,100%);padding:26px 40px 22px;gap:8px}
 .land .card:before{border-width:52px;border-image-width:52px}
-.land #pause .card{display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;gap:10px 18px}.land #pause h1{grid-column:1/3;font-size:28px;margin:0}
+.land #pause .card{display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;gap:10px 18px}.land #pause .pair{grid-column:1/3}.land #pause h1{grid-column:1/3;font-size:28px;margin:0}
 .land #end .card{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto 1fr auto;gap:5px 26px;justify-items:center;align-items:center}
 .land #why{grid-area:1/1/2/3}.land #escore{grid-area:2/1/4/2;font-size:62px}.land #ebest{grid-area:4/1/5/2;align-self:start}.land #stats{grid-area:2/2/5/3;margin:0;font-size:15px}.land #tap{grid-area:5/1/6/2}.land #relearn2{grid-area:5/2/6/3}
 .land #tbest{top:calc(22px + var(--t))}.land #logo{top:60%;width:min(44vw,64vh)}.land #go{bottom:19%;font-size:20px}
@@ -66,7 +66,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <div id="title"><div id="tbest"></div><img id="logo" alt=""><div id="go"></div></div>
 <button class="btn" id="bsound"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="wave" d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12"/><path class="cut" d="M16 9l6 6M22 9l-6 6"/></svg></button>
 <button class="btn" id="bpause"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg></button>
-<div class="panel" id="pause" hidden><div class="card"><h1 data-t="pause"></h1><button class="go" id="resume" data-t="resume"></button><button id="again" data-t="again"></button><button class="quiet" id="relearn" data-t="relearn"></button><div class="pair"><button class="quiet" id="psound" data-t="sound"></button><button class="quiet" id="plang" data-t="lang"></button></div><div id="note"></div></div></div>
+<div class="panel" id="pause" hidden><div class="card"><h1 data-t="pause"></h1><button class="go" id="resume" data-t="resume"></button><button id="again" data-t="again"></button><button class="quiet" id="relearn" data-t="relearn"></button><button class="quiet" id="gfx"></button><div class="pair"><button class="quiet" id="psound" data-t="sound"></button><button class="quiet" id="plang" data-t="lang"></button></div><div id="note"></div></div></div>
 <div class="panel" id="end" hidden><div class="card"><div id="why"></div><div id="escore"></div><div id="ebest"></div><div id="stats"></div><button class="go" id="tap" data-t="tap"></button><button class="quiet" id="relearn2" data-t="relearn"></button></div></div>
 <script type="module">
 const font = document.fonts.load('700 20px "Exo 2"', 'Дамка Damka 0123456789×−').catch(() => 0);

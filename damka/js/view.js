@@ -573,6 +573,6 @@ export class View {
     cam.updateProjectionMatrix();
     cam.updateMatrixWorld();
   }
-  render() { this.renderer.info.reset(); this.renderer.render(this.scene, this.cam); }
+  render() { this.renderer.info.reset(); if (this.look?.on) this.look.render(); else this.renderer.render(this.scene, this.cam); }
 }
 const RED = new THREE.Color(), LOOK = new THREE.Vector3();

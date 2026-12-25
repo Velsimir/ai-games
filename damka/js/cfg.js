@@ -26,10 +26,10 @@ export const bossOf = (n) => BOSSES[(n - 1) % BOSSES.length];
 export const HP = [12, 30, 36, 44, 54, 70, 88, 106];
 export const bossHp = (n) => HP[n - 1] ?? Math.round(HP.at(-1) * Math.pow(1.04, n - HP.length));
 export const LESSONS = [
-  { id: 'move', boss: 1 }, { id: 'capture', boss: 1 }, { id: 'shoot', boss: 1 }, { id: 'release', boss: 1 }, { id: 'full', boss: 1 },
+  { id: 'move', boss: 1 }, { id: 'capture', boss: 1 }, { id: 'wall', boss: 1 }, { id: 'shoot', boss: 1 }, { id: 'release', boss: 1 }, { id: 'full', boss: 1 },
   { id: 'volley', boss: 2 }, { id: 'bonus', boss: 2 },
   { id: 'pawn', boss: 3 },
   { id: 'stamp', boss: 4 }, { id: 'hole', boss: 4 },
-  { id: 'shield', boss: 5 }, { id: 'wall', boss: 5 }
+  { id: 'shield', boss: 5 }
 ];
 export const lessonBoss = Object.fromEntries(LESSONS.map((l) => [l.id, l.boss]));

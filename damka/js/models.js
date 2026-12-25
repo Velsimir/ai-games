@@ -85,6 +85,7 @@ export const wear = async (v) => {
   v.smash = new Smash(v.scene, glazed(seen.pawn.map, { fog: false }));
   v.blind = LOOK.eyes !== 'all';
   v.shut = LOOK.eyes === 'none';
+  v.look?.adopt();
   R.compile(v.scene, v.cam);
   await rest();
   const warm = new THREE.Group(), was = v.me.visible;

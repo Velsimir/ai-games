@@ -64,7 +64,7 @@ export class Game {
       foes: this.has('capture') ? 0.085 + Math.min(0.03, n * 0.006) : 0,
       guards: this.has('pawn') ? 0.05 + more : 0,
       holes: this.has('hole') ? 0.055 + more : 0,
-      walls: this.has('wall') ? 0.05 + more : 0
+      walls: this.has('wall') ? 0.05 * Math.min(1, n / 5) + more : 0
     };
   }
   feed() {
@@ -78,7 +78,7 @@ export class Game {
       let m = b.move(a, u, d);
       const f = m.foe;
       if (m.k === 'capture' && m.um > h.u + CFG.asideFrom && !f.shield && !f.pin && !f.guard) {
-        const to = [f.a + 2, f.a - 2, f.a + 4, f.a - 4].find((x) => x > 0 && x < 7 && b.free(x, f.u));
+        const to = [f.a + 2, f.a - 2, f.a + 4, f.a - 4].find((x) => x > 0 && x < 7 && b.free(x, f.u) && b.lonely(x, f.u));
         b.remove(f, false);
         if (to !== undefined) b.put(to, f.u, f.type);
         moved = true;
