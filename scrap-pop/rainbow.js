@@ -127,6 +127,19 @@ export function createRainbow(G) {
     return best;
   }
 
+  function arc(u) {
+    ring.style.setProperty('--m', `radial-gradient(closest-side,#0000 78%,#000 80%) , conic-gradient(#000 ${(u * 360).toFixed(0)}deg,#0000 0)`);
+    ring.style.webkitMaskComposite = 'source-in';
+    ring.style.maskComposite = 'intersect';
+  }
+
+  function prime(v) {
+    arc(0.6);
+    num.textContent = v ? `${t('rainbowHud')} 7` : '';
+    shown = '';
+    hud.style.cssText = v ? 'display:block;opacity:.02;z-index:3001' : 'display:none';
+  }
+
   function frame(clock) {
     const h = (clock * 0.7) % 1;
     mats.forEach((m, i) => { col.setHSL((h + i / 6) % 1, 0.95, 0.56); m.color.copy(col); m.emissive.copy(col); });
@@ -137,9 +150,7 @@ export function createRainbow(G) {
     hud.style.display = vis ? 'block' : 'none';
     if (vis) {
       const u = st.t / RAINBOW_TIME;
-      ring.style.setProperty('--m', `radial-gradient(closest-side,#0000 78%,#000 80%) , conic-gradient(#000 ${(u * 360).toFixed(0)}deg,#0000 0)`);
-      ring.style.webkitMaskComposite = 'source-in';
-      ring.style.maskComposite = 'intersect';
+      arc(u);
       const label = `${t('rainbowHud')} ${Math.ceil(st.t)}`;
       if (label !== shown) { shown = label; num.textContent = label; }
       const low = st.t < 2;
@@ -173,5 +184,5 @@ export function createRainbow(G) {
     mk.style.display = 'none';
   }
 
-  return { on, start, spawn, bossCrate, update, frame, pick, reset, mats, ghost, state: st };
+  return { on, start, spawn, bossCrate, update, frame, pick, prime, reset, mats, ghost, state: st };
 }

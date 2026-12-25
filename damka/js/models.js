@@ -1,18 +1,11 @@
 import * as THREE from 'three';
 import { Smash, pieces } from './smash.js';
+import { bytes as load } from './net.js';
 import { CLEAN, TYPES, crowd, readSaved, settle } from './eyes.js';
 
 const DIR = 'art/3d/';
 export const LOOK = { eyes: 'all' };
-const bytes = async (n) => {
-  for (let k = 0; ; k++) {
-    try {
-      const r = await fetch(DIR + n, { signal: AbortSignal.timeout(8000 + k * 8000) });
-      if (!r.ok) throw new Error(`${n} ${r.status}`);
-      return new Uint8Array(await r.arrayBuffer());
-    } catch (e) { if (k > 1) throw e; }
-  }
-};
+const bytes = (n) => load(DIR + n);
 export const shape = async (n, parts, yaw = 0, size = 1) => {
   const p = await Promise.all(Array.from({ length: parts }, (_, i) => bytes(`${n}.${i}.bin`))), all = new Uint8Array(p.reduce((s, q) => s + q.length, 0));
   let o = 0;
@@ -85,6 +78,7 @@ export const wear = async (v) => {
   v.smash = new Smash(v.scene, glazed(seen.pawn.map, { fog: false }));
   v.blind = LOOK.eyes !== 'all';
   v.shut = LOOK.eyes === 'none';
+  for (const e of [v.smash.eyes, ...v.bosses.map((b) => b.eye)]) e.wear(gaze.pawn);
   v.look?.adopt();
   R.compile(v.scene, v.cam);
   await rest();
@@ -98,13 +92,13 @@ export const wear = async (v) => {
   v.scene.remove(warm);
   v.me.visible = was;
   for (const t of TYPES) {
-    const part = await pieces(seen[t].hi, seen[t].cut, turn(t, true)), q = new THREE.Mesh(part, v.smash.m);
+    const part = await pieces(seen[t].hi, seen[t].cut, turn(t, true), 14), q = new THREE.Mesh(part, v.smash.m);
     q.frustumCulled = false;
     q.scale.setScalar(0.0001);
     v.scene.add(q);
-    await rest();
-    await rest();
+    R.render(v.scene, v.cam);
     v.scene.remove(q);
+    await rest();
     seen[t].part = part;
   }
 };

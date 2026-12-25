@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { PALETTE } from './config.js';
+import { t } from './i18n.js';
 
 const TAU = Math.PI * 2;
 const hash = (i) => { const n = Math.sin(i * 91.7 + 13.3) * 43758.5453; return n - Math.floor(n); };
@@ -300,5 +302,10 @@ export function createFx(scene, cam, popups) {
     cm.count = 0;
   }
 
-  return { pop, puff, confetti, update, clear, setHold: (v) => { hold = v; }, stats: () => ({ sprites: sprites.length, bits: bits.length, puffs: puffs.length }) };
+  const prime = () => [
+    ...PALETTE.flatMap((c) => [tex(c, 'POP!'), tex(c, 'ZAP!'), tex(c, 'COMBO x2'), tex(c, '!')]),
+    tex(0xffcf3f, 'RIP!'), tex(0xff6b35, 'BOOM!'), tex(0xd8dde3, 'CLANK!'), tex(0xffcf3f, 'BONK!'), tex(0xffcf3f, 'BZZT!'), tex(0xfff4c2, t('powWord')), tex(0xff9a3a, t('boomWord')),
+  ];
+
+  return { prime, pop, puff, confetti, update, clear, setHold: (v) => { hold = v; }, stats: () => ({ sprites: sprites.length, bits: bits.length, puffs: puffs.length }) };
 }

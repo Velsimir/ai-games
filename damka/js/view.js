@@ -67,6 +67,32 @@ export class View {
     for (const q of [...TEX.crack, TEX.gzhel, ...Object.values(MARK)]) R.initTexture(q);
     R.compile(this.scene, this.cam);
   }
+  heat() { return (this.hot = (this.hot || Promise.resolve()).then(() => this.bake()).catch((e) => console.warn('heat', e))); }
+  async bake() {
+    const R = this.renderer, gl = R.getContext(), was = [], part = this.art?.pawn?.part;
+    this.render();
+    this.scene.traverse((o) => {
+      was.push([o, o.visible, o.frustumCulled, o.count]);
+      o.visible = true;
+      o.frustumCulled = false;
+      if (o.isInstancedMesh && !o.count) o.count = 1;
+    });
+    const body = this.smash?.body, old = body?.geometry;
+    if (part) body.geometry = part;
+    try {
+      R.setRenderTarget(this.look?.rt || null);
+      const all = R.compileAsync(this.scene, this.cam);
+      R.setRenderTarget(null);
+      await Promise.race([all, new Promise((ok) => setTimeout(ok, 6000))]);
+      this.render();
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+    } finally {
+      R.setRenderTarget(null);
+      if (part) body.geometry = old;
+      for (const [o, a, b, c] of was) { o.visible = a; o.frustumCulled = b; if (o.isInstancedMesh) o.count = c; }
+    }
+    this.render();
+  }
   sky() {
     const c = document.createElement('canvas');
     c.width = 4;

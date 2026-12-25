@@ -1,3 +1,4 @@
+import { bytes as load, net } from './net.js';
 const SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
 const hz = (n) => 523.25 * Math.pow(2, n / 12);
 
@@ -11,15 +12,7 @@ const DIP = { warn: [0.65, 0.6], strike: [0.5, 0.5], slam: [0.4, 0.7], hurt: [0.
 const PER_NAME = 4, VOICES = 20;
 const semi = (n) => Math.pow(2, n / 12);
 
-const bytes = async (name) => {
-  for (let k = 0; ; k++) {
-    try {
-      const r = await fetch(new URL(name, DIR), { signal: AbortSignal.timeout(8000 + k * 8000) });
-      if (!r.ok) throw new Error(`${name} ${r.status}`);
-      return await r.arrayBuffer();
-    } catch (e) { if (k > 1) throw e; }
-  }
-};
+const bytes = (name, booked) => load(new URL(name, DIR), booked);
 
 export class Sound {
   constructor() {
@@ -35,14 +28,15 @@ export class Sound {
     this.dipEnd = 0;
     this.dipDepth = 1;
     this.peakVoices = 0;
-    this.load();
+    this.ready = this.load();
   }
   async load() {
     const A = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     if (!A) return;
-    const queue = Object.keys(FILES);
+    const queue = Object.keys(FILES).filter((n) => n !== 'music');
+    net.all += queue.reduce((s, n) => s + FILES[n], 0);
     const one = async (name) => {
-      const parts = await Promise.all(Array.from({ length: FILES[name] }, (_, i) => bytes(`${name}.${i}.mp3`)));
+      const parts = await Promise.all(Array.from({ length: FILES[name] }, (_, i) => bytes(`${name}.${i}.mp3`, name !== 'music')));
       const data = await new Blob(parts).arrayBuffer();
       const b = await new Promise((ok, fail) => new A(1, 1, 44100).decodeAudioData(data, ok, fail));
       const d = b.getChannelData(0), limit = Math.min(d.length, b.sampleRate * 0.08);
@@ -58,6 +52,7 @@ export class Sound {
       }
     };
     await Promise.all([worker(), worker(), worker()]);
+    one('music').catch((e) => console.warn('sound music', e.message));
   }
   loops() {
     if (!this.ctx) return;

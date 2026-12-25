@@ -11,6 +11,7 @@ import { createFx } from './fx.js';
 import { createPopups } from './popups.js';
 import { createInstancer } from './instancer.js';
 import { applyFeel, buzz, settings } from './settings.js';
+import { warmUp } from './warm.js';
 import { createHud } from './hud.js';
 import { createChain, BOMB, BR, SP } from './chain.js';
 import { createBombKit, createBolts } from './chainfx.js';
@@ -895,5 +896,13 @@ export function createGame(kit) {
   const tutor = G.tutor = createTutor(G, { probe: probeAim, refillDash: pl.refillDash });
   G.refillDash = pl.refillDash;
 
-  return { reset, update, frame };
+  async function prepare(step) {
+    const late = new Promise((r) => setTimeout(r, 15000));
+    sfx.part.on = (k) => step(0.75 * k);
+    await Promise.race([sfx.effects, late]);
+    sfx.part.on = () => 0;
+    await warmUp(kit, G, (k) => step(0.75 + 0.25 * k));
+  }
+
+  return { reset, update, frame, prepare };
 }

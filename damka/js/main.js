@@ -1,3 +1,5 @@
+import { DefaultLoadingManager } from 'three';
+import { net } from './net.js';
 import { Input } from './input.js';
 import { Game } from './game.js';
 import { View } from './view.js';
@@ -11,10 +13,11 @@ import { FX, KINDS } from './fx.js';
 import { LEVELS, Look } from './look.js';
 import { Quality } from './quality.js';
 
+const art = new Promise((ok) => { DefaultLoadingManager.onLoad = ok; });
 const $ = (id) => document.getElementById(id), stage = $('stage'), root = document.documentElement;
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { return; } };
-const app = { title: true, errors: [], paused: false, best: load('damka.best', 0), auto: true, fps: 0, frames: [], bot: null, slowest: 0 };
+const app = { title: true, errors: [], paused: false, best: load('damka.best', 0), auto: true, loading: true, fps: 0, frames: [], bot: null, slowest: 0 };
 window.addEventListener('error', (e) => app.errors.push(String(e.message)));
 window.addEventListener('unhandledrejection', (e) => app.errors.push(String(e.reason)));
 
@@ -34,10 +37,14 @@ function probe() {
   view.look.set('full');
   for (let i = 0; i < 6; i++) view.render();
   wait();
-  const from = performance.now();
-  for (let i = 0; i < 6; i++) view.render();
-  wait();
-  return (performance.now() - from) / 6;
+  let best = Infinity;
+  for (let k = 0; k < 3; k++) {
+    const from = performance.now();
+    for (let i = 0; i < 4; i++) view.render();
+    wait();
+    best = Math.min(best, (performance.now() - from) / 4);
+  }
+  return best;
 }
 app.quality = tone ? null : new Quality({
   saved: load('damka.gfx', null), desktop: matchMedia('(hover: hover) and (pointer: fine)').matches && !navigator.maxTouchPoints, probe,
@@ -47,7 +54,7 @@ app.quality = tone ? null : new Quality({
 view.title = true;
 view.wide = 6;
 function begin() {
-  if (!app.title) return;
+  if (!app.title || app.loading) return;
   app.title = false;
   view.gazeAt = null;
   view.title = false;
@@ -64,7 +71,7 @@ function restart(seed) {
   resume();
 }
 function pause() {
-  if (app.paused || game.dead) return;
+  if (app.loading || app.paused || game.dead) return;
   begin();
   app.paused = true;
   input.up();
@@ -147,6 +154,7 @@ view.renderer.setAnimationLoop((now) => {
   const ms = now - last;
   last = now;
   if (!app.size || app.size[0] !== innerWidth || app.size[1] !== innerHeight || app.size[2] !== devicePixelRatio) size();
+  if (app.loading || app.busy) return;
   app.frames.push(ms);
   if (app.frames.length > 240) app.frames.shift();
   if (!app.auto) return;
@@ -197,7 +205,7 @@ addEventListener('keydown', (e) => {
   if (e.repeat) { if (e.code === 'Space') e.preventDefault(); return; }
   sound.unlock();
   if (e.code === 'Escape' || e.code === 'KeyP') { if (app.paused) resume(); else pause(); return; }
-  if (app.bot || (!KEYS[e.code] && e.code !== 'Space')) return;
+  if (app.loading || app.bot || (!KEYS[e.code] && e.code !== 'Space')) return;
   e.preventDefault();
   hud.mode = 'keys';
   if (app.paused) return;
@@ -221,7 +229,13 @@ click('resume', resume);
 click('again', () => restart());
 click('tap', () => restart());
 click('relearn', relearn);
-click('gfx', () => { app.quality.next(); showGfx(); });
+click('gfx', async () => {
+  app.busy = (app.busy || 0) + 1;
+  app.quality.next();
+  showGfx();
+  await view.heat();
+  app.busy--;
+});
 click('relearn2', relearn);
 click('plang', () => { setLang(getLang() === 'ru' ? 'en' : 'ru'); texts(); });
 $('end').addEventListener('pointerup', (e) => { if (!e.target.closest('button')) { sound.unlock(); restart(); } });
@@ -229,5 +243,23 @@ $('end').addEventListener('pointerup', (e) => { if (!e.target.closest('button'))
 size();
 texts();
 showSound();
-view.renderer.compile(view.scene, view.cam);
+const boot = window.boot, from = boot.calm(), share = (k) => boot.set(from + (1 - from) * k);
+net.tick = () => share(0.75 * (net.got / net.all));
+const late = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const calm = async (p, name) => { try { await p; } catch (e) { console.warn(name, e?.message || e); } };
+await Promise.all([calm(view.ready, 'models'), Promise.race([calm(art, 'art'), late(20000)]), Promise.race([sound.ready, late(20000)])]);
+net.tick = () => 0;
+const looks = app.quality ? app.quality.looks : [view.look.level];
+for (const [i, k] of looks.entries()) {
+  share(0.8 + 0.18 * (i / looks.length));
+  await late(30);
+  view.look.set(k);
+  await view.heat();
+}
+app.quality?.settle();
+app.quality?.set();
+view.render();
+share(1);
+app.loading = false;
+boot.done();
 window.focus();

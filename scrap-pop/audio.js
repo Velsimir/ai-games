@@ -42,7 +42,9 @@ export function createAudio(kit) {
     applied = '';
   }
 
-  const ready = Promise.all(Object.keys(SOUNDS).map(loadSound))
+  const names = Object.keys(SOUNDS), part = { got: 0, on: () => 0 };
+  const effects = Promise.all(names.map((n) => loadSound(n).finally(() => part.on(++part.got / names.length)))).catch((e) => console.warn(e));
+  const ready = effects
     .then(() => loadTrack('main'))
     .then(() => loadTrack('boss'))
     .catch((e) => console.warn(e));
@@ -185,7 +187,7 @@ export function createAudio(kit) {
     land: (v = 10) => play('land', { vol: Math.max(0.25, Math.min(1, v / 14)) }),
     music,
     unlock,
-    ready,
+    ready, effects, part,
     setTap: (fn) => { tap = fn; },
     stats: () => ({
       ...count,

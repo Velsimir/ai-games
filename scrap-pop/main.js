@@ -187,13 +187,16 @@ function boot() {
   resize();
   restart();
 
+  let loading = true;
+  game.prepare(window.boot.set).catch((e) => console.warn(e)).finally(() => { restart(); loading = false; window.boot.done(); });
+
   let last = performance.now();
   function tick(now) {
     requestAnimationFrame(tick);
     if (innerWidth !== sizeW || innerHeight !== sizeH) resize();
     const dt = Math.max(0, Math.min((now - last) / 1000, 0.1));
     last = now;
-    if (!sizeW) return;
+    if (!sizeW || loading) return;
     if (freeze > 0) freeze -= dt;
     else if (kit.state === 'play') {
       acc = Math.min(acc + dt, STEP * 20);
@@ -221,4 +224,4 @@ function boot() {
   requestAnimationFrame(tick);
 }
 
-boot();
+try { boot(); } catch (e) { console.error(e); window.boot.fail(); }

@@ -29,6 +29,13 @@ export class Quality {
   }
   next() { this.pick(MODES[(MODES.indexOf(this.mode) + 1) % MODES.length]); }
   move(tier) { this.tier = tier; this.clear(); this.set(); this.save(); }
+  get looks() { return this.mode === 'auto' ? [...new Set(['off', 'lite', this.desktop ? 'full' : 'lite', this.now.look])] : [this.now.look]; }
+  settle() {
+    if (this.held || this.mode !== 'auto' || this.done || !this.desktop || this.tier !== START) return;
+    this.done = true;
+    if (this.probe() < SPARE) this.tier = TOP;
+    this.save();
+  }
   tick(ms, playing) {
     if (this.held || this.mode !== 'auto') return;
     if (!playing || ms > BREAK) { this.list = []; this.sum = 0; this.rest = REST; return; }
@@ -60,8 +67,8 @@ export class Quality {
     if (this.want) { this.want = false; if (this.tier > 0 || this.first) this.lower(); return; }
     if (this.done || this.good < 2) return;
     this.done = true;
-    if (this.desktop && this.tier === START && !this.first && this.probe() < SPARE) this.move(TOP);
-    else { this.set(); this.clear(); this.save(); }
+    this.clear();
+    this.save();
     this.first = null;
   }
 }

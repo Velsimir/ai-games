@@ -47,6 +47,16 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 #tbest{position:absolute;top:calc(47% + min(88vw,46vh,430px)*.23 + 12px);left:0;right:0;text-align:center;font-size:17px;-webkit-text-stroke:5px #0c1028;paint-order:stroke fill}
 @keyframes p{to{transform:scale(1.06)}}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#load{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,4vh,34px);background:radial-gradient(circle at 50% 42%,#dfeafc,#a9c3ea 48%,#6c93d6);transition:opacity .35s;cursor:default}
+#load.bye{opacity:0;pointer-events:none}
+#load img{width:min(80vw,44vh,400px);aspect-ratio:2.8;object-fit:contain}
+#load .row{display:flex;gap:clamp(5px,1.4vw,10px);padding:9px 12px;border-radius:40px;background:#16329c;box-shadow:0 0 0 3px #f7faff,0 5px 0 3px rgba(11,20,64,.4)}
+#load .row i{width:clamp(20px,6.4vw,30px);aspect-ratio:1;border-radius:50%;background:#0b1a5c;box-shadow:inset 0 2px 3px rgba(0,0,0,.45);animation:hop 1.3s ease-in-out infinite}
+#load .row i:before{content:"";display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,#2a55d2 24% 34%,#fff 36% 58%,#2a55d2 60% 70%,#eef4ff 72%);box-shadow:0 2px 0 #7f9ce8;transform:scale(var(--k,0));transition:transform .28s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-6px)}}
+#load b{font-size:19px;-webkit-text-stroke:5px #0c1028;paint-order:stroke fill;text-align:center;padding:0 16px}
+#load.bad{cursor:pointer}#load.bad .row{display:none}
+.land #load{gap:12px}
 #dbg{position:fixed;left:50%;bottom:4px;transform:translateX(-50%);font-size:12px;pointer-events:none;color:var(--gold);text-shadow:0 0 3px #000}
 .land .card{width:min(600px,100%);padding:26px 40px 22px;gap:8px}
 .land .card:before{border-width:52px;border-image-width:52px}
@@ -58,8 +68,46 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){#logo,#go,.card{animation:none}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<link rel="modulepreload" href="vendor/three.core.js"><link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="js/audio.js"><link rel="modulepreload" href="js/board.js"><link rel="modulepreload" href="js/boss.js"><link rel="modulepreload" href="js/cfg.js"><link rel="modulepreload" href="js/eyes.js"><link rel="modulepreload" href="js/fx.js"><link rel="modulepreload" href="js/game.js"><link rel="modulepreload" href="js/geo.js"><link rel="modulepreload" href="js/gzhel.js"><link rel="modulepreload" href="js/hud.js"><link rel="modulepreload" href="js/i18n.js"><link rel="modulepreload" href="js/input.js"><link rel="modulepreload" href="js/lessons.js"><link rel="modulepreload" href="js/look.js"><link rel="modulepreload" href="js/main.js"><link rel="modulepreload" href="js/models.js"><link rel="modulepreload" href="js/net.js"><link rel="modulepreload" href="js/quality.js"><link rel="modulepreload" href="js/skins.js"><link rel="modulepreload" href="js/smash.js"><link rel="modulepreload" href="js/style.js"><link rel="modulepreload" href="js/swap.js"><link rel="modulepreload" href="js/view.js">
 </head>
 <body>
+<div id="load" role="status"><img alt="" fetchpriority="high"><div class="row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b></b></div>
+<script>
+window.boot = (() => {
+  const box = document.getElementById('load'), dots = [...box.querySelectorAll('i')], say = box.querySelector('b'), from = performance.now();
+  let lang = '', at = 0, over = false;
+  try { lang = localStorage.getItem('damka.lang') || ''; } catch { lang = ''; }
+  if (lang !== 'ru' && lang !== 'en') lang = /^ru/i.test(navigator.language || '') ? 'ru' : 'en';
+  const ru = lang === 'ru';
+  box.querySelector('img').src = `art/ui/logo-${lang}.webp`;
+  say.textContent = ru ? 'Загрузка' : 'Loading';
+  dots.forEach((d, i) => { d.style.animationDelay = `${i * 0.09}s`; });
+  const show = (v) => { at = Math.max(at, Math.min(1, v)); dots.forEach((d, i) => d.style.setProperty('--k', Math.max(0, Math.min(1, at * dots.length - i)).toFixed(2))); };
+  const creep = setInterval(() => show(0.42 * (1 - Math.exp((from - performance.now()) / 6000))), 120);
+  const word = say.textContent;
+  let seen = from, slow = false;
+  const watch = setInterval(() => {
+    if (over) { clearInterval(watch); return; }
+    if (document.hidden) { seen = performance.now(); return; }
+    const late = performance.now() - seen > 30000;
+    if (late === slow) return;
+    slow = late;
+    say.textContent = slow ? (ru ? 'Долго грузится. Нажми, чтобы начать заново' : 'Taking too long. Tap to restart') : word;
+    box.onclick = slow ? () => location.reload() : null;
+  }, 1000);
+  const set = (v) => { if (v > at) seen = performance.now(); show(v); };
+  const done = () => { over = true; clearInterval(creep); set(1); setTimeout(() => box.classList.add('bye'), 180); setTimeout(() => box.remove(), 600); };
+  const fail = () => {
+    if (over) return;
+    over = true;
+    clearInterval(creep);
+    box.classList.add('bad');
+    say.textContent = ru ? 'Не загрузилось. Нажми, чтобы повторить' : 'Could not load. Tap to try again';
+    box.onclick = () => location.reload();
+  };
+  return { set, done, fail, calm: () => { clearInterval(creep); return at; } };
+})();
+</script>
 <canvas id="gl"></canvas>
 <canvas id="hud" aria-hidden="true"></canvas>
 <div id="stage"></div>
@@ -71,7 +119,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <script type="module">
 const font = document.fonts.load('700 20px "Exo 2"', 'Дамка Damka 0123456789×−').catch(() => 0);
 await Promise.race([font, new Promise((ok) => setTimeout(ok, 2500))]);
-await import('./js/main.js');
+try { await import('./js/main.js'); } catch (e) { console.error(e); window.boot.fail(); }
 </script>
 </body>
 </html>
