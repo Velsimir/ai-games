@@ -49,7 +49,7 @@ const bossMat = () => {
   m.userData.own = own;
   return m;
 };
-const rest = () => new Promise((r) => requestAnimationFrame(r));
+const rest = () => new Promise((r) => { requestAnimationFrame(r); setTimeout(r, 40); });
 
 export const wear = async (v) => {
   const R = v.renderer, seen = {}, gaze = settle((await readSaved()).eyes), turn = (t, big) => (LOOK.eyes === 'none' || (LOOK.eyes === 'boss' && !big) ? CLEAN[t] : gaze[t].turn + gaze[t].skin);

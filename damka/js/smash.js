@@ -3,7 +3,7 @@ import { Gaze } from './eyes.js';
 
 const LIFE = 1.9, THICK = 0.035;
 const bend = (x, y, z) => [x + 0.07 * Math.sin(y * 9) + 0.035 * Math.sin(z * 23 + 1), y + 0.07 * Math.sin(z * 9) + 0.035 * Math.sin(x * 23 + 1), z + 0.07 * Math.sin(x * 9) + 0.035 * Math.sin(y * 23 + 1)];
-const frame = () => new Promise((r) => requestAnimationFrame(r));
+const frame = () => new Promise((r) => { requestAnimationFrame(r); setTimeout(r, 40); });
 export const pieces = async (g, seeds, yaw, budget = 2) => {
   let due = performance.now() + budget;
   const rest = async () => { await frame(); due = performance.now() + budget; };
