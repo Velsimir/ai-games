@@ -33,14 +33,17 @@ export class Lessons {
       this.back = Math.min(1, this.back + rdt / CFG.lessonOut);
       g.speed = lerp(CFG.lessonSpeed, 1, this.back * this.back);
       if (!g.king && !g.boss.swap && !g.dead) this.gap -= rdt;
-      if (g.standing && g.gap < 1.35 && this.done.shoot && !this.done.release && !g.dead) this.begin({ id: 'release', need: 'release', side: 0, cells: [], focus: 'hero' });
+      if (g.standing && g.input.holding && g.gap < 1.35 && this.done.shoot && !this.done.release && !g.dead) this.begin({ id: 'release', need: 'release', side: 0, cells: [], focus: 'hero' });
       else if (g.hero.discs >= CFG.maxDiscs && this.done.shoot && !this.done.full && !g.standing && !g.king && !g.boss.swap && !g.boss.atk && !g.shieldUp() && !g.dead) this.begin({ id: 'full', need: 'hold', side: 0, cells: [], focus: 'boss' });
       return;
     }
     c.t += rdt;
+    if (c.need === 'release' && !g.input.holding) { this.pass(); return; }
     if (c.st === 'act') {
       this.back = g.input.holding ? Math.min(1, this.back + rdt / CFG.lessonOut) : Math.max(0, this.back - rdt / CFG.lessonIn);
       g.speed = lerp(CFG.lessonSpeed, 1, this.back);
+      c.idle = g.input.holding ? 0 : c.idle + rdt;
+      if (!c.hint && c.idle > CFG.lessonHint) this.help();
       return;
     }
     const k = Math.min(1, c.t / CFG.lessonIn);
@@ -96,7 +99,7 @@ export class Lessons {
     const c = this.cur;
     if (!c) return false;
     if (c.st !== 'wait' || p.dead) return true;
-    if (c.need !== 'swipe' || d !== c.side) { this.wrong(); return true; }
+    if (c.need !== 'release' && (c.need !== 'swipe' || d !== c.side)) { this.wrong(); return true; }
     this.g.hero.want = d;
     this.g.emit('swipe', { d });
     this.pass();

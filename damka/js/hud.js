@@ -153,7 +153,7 @@ export class Hud {
       c.stroke();
     }
     if (tip && boss) this.aim(g, view, time, true);
-    const under = holding ? this.words(`${L.shots} ${t('of')} 3`, '', land, '#ffcf1a') : tip ? this.words(this.say(`l_${L.id}`), this.say(`m_${L.id}`), land) : this.words(t('solo'), t(`s_${L.id}`), land, '#6dff9d');
+    const under = holding ? this.words(`${L.shots} ${t('of')} 3`, '', land, '#ffcf1a') : tip ? this.words(this.say(`l_${L.id}`), act ? `${L.shots} ${t('of')} 3` : this.say(`m_${L.id}`), land) : this.words(t('solo'), t(`s_${L.id}`), land, '#6dff9d');
     if (holding) return;
     if (!L.once) for (const i of [0, 1]) {
       c.globalAlpha = i <= L.rep ? 1 : 0.45;
