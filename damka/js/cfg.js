@@ -11,19 +11,20 @@ export const CFG = {
   asideFrom: 11.5, asideTo: 17,
   bonusFrom: 5, bonusMult: 3, bonusCooldown: 3.5, bonusMissed: 1.2, bonusGrace: 0.32, holdDelayGold: 0.09, stampMult: 2,
   shieldEvery: 13,
-  lessonSpeed: 0.05, lessonIn: 0.3, lessonOut: 0.25, lessonHint: 3, lessonGap: 8, lessonGapFirst: 2.5, lessonGapGoal: 1.9, lessonGapSolo: 0.9,
+  lessonSpeed: 0.05, lessonIn: 0.3, lessonOut: 0.25, lessonHint: 3, lessonGap: 3.5, lessonGapFirst: 2.5, lessonGapGoal: 1.9, lessonGapSolo: 0.9,
   overMax: 3, overLeft: 5, nagWords: 5,
   attackEvery: 2.6
 };
 export const BOSSES = [
-  { t: 'pawn', hp: 18, size: 9.9 },
-  { t: 'rook', hp: 48, size: 9.6 },
-  { t: 'bishop', hp: 74, size: 7.7 },
-  { t: 'knight', hp: 88, size: 8.4 },
-  { t: 'queen', hp: 100, size: 7 }
+  { t: 'pawn', size: 9.9 },
+  { t: 'rook', size: 9.6 },
+  { t: 'bishop', size: 7.7 },
+  { t: 'knight', size: 8.4 },
+  { t: 'queen', size: 7 }
 ];
 export const bossOf = (n) => BOSSES[(n - 1) % BOSSES.length];
-export const bossHp = (n) => (n <= BOSSES.length ? BOSSES[n - 1].hp : Math.round(BOSSES[4].hp * Math.pow(1.04, n - 5)));
+export const HP = [12, 30, 36, 44, 54, 70, 88, 106];
+export const bossHp = (n) => HP[n - 1] ?? Math.round(HP.at(-1) * Math.pow(1.04, n - HP.length));
 export const LESSONS = [
   { id: 'move', boss: 1 }, { id: 'capture', boss: 1 }, { id: 'shoot', boss: 1 }, { id: 'release', boss: 1 }, { id: 'full', boss: 1 },
   { id: 'volley', boss: 2 }, { id: 'bonus', boss: 2 },
