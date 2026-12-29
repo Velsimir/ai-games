@@ -324,6 +324,7 @@
     store.set('ai-games-lang', l);
     store.set('rmf-lang', l);
     store.set('damka.lang', l);
+    store.set('satisfying-lang', l);
     draw(l);
   }));
   const saved = store.get('ai-games-lang');

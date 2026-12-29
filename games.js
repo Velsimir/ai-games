@@ -125,6 +125,64 @@ window.GAMES = [
       { src: 'media/triodomino/3.jpg', en: 'Friends join by a link or a code', ru: 'Друзья входят по ссылке или коду' },
       { src: 'media/triodomino/4.jpg', en: 'After a round everyone shows the tiles they have left', ru: 'После раунда все показывают оставшиеся кости' }
     ]
+  },
+  {
+    id: 'workshop',
+    title: 'THE WORKSHOP',
+    name: { en: 'THE WORKSHOP', ru: 'МАСТЕРСКАЯ' },
+    inside: { en: 'Inside THE WORKSHOP', ru: 'Что внутри «Мастерской»' },
+    play: 'workshop/',
+    poster: 'media/workshop/poster.jpg',
+    video: 'media/workshop/gameplay.mp4',
+    pitch: {
+      en: 'A calm game about five crafts. Restore a painting, sew a dress, bind a book, carve a print and repair a boot, doing every step by hand.',
+      ru: 'Спокойная игра о пяти ремёслах. Отреставрируй картину, сшей сарафан, переплети книгу, вырежи гравюру и почини сапог - каждый шаг своими руками.'
+    },
+    facts: {
+      en: ['5 crafts, 51 steps', 'Browser, no install', 'Desktop and phone'],
+      ru: ['5 ремёсел, 51 этап', 'В браузере, без установки', 'Компьютер и телефон']
+    },
+    controls: {
+      en: [['← →', 'change workplace'], ['Mouse', 'pick up a tool, hold to work'], ['Wheel', 'zoom'], ['Wheel button', 'hold to move the view']],
+      ru: [['← →', 'сменить рабочее место'], ['Мышь', 'взять инструмент, зажать - работать'], ['Колесо', 'приблизить'], ['Кнопка колеса', 'зажать - сдвинуть вид']]
+    },
+    phone: {
+      en: 'On a phone, work with one finger. Use two fingers to zoom and move the view.',
+      ru: 'На телефоне работайте одним пальцем. Двумя можно приблизить и сдвинуть вид.'
+    },
+    how: { en: 'How I made THE WORKSHOP', ru: 'Как я сделал «Мастерскую»' },
+    made: {
+      time: { en: 'A little over 3 days', ru: 'Чуть больше 3 дней' },
+      before: { src: 'media/workshop/before-room.jpg', en: 'A bright 3D room and a plain table', ru: 'Светлая 3D-комната и простой стол' },
+      after: { src: 'media/workshop/after-room.jpg', en: 'A dark studio based on my photo references', ru: 'Тёмная студия по моим фото-образцам' },
+      turned: {
+        en: 'The turning point was control. The first version finished the work for the player and moved the camera, and it caused motion sickness. Now the camera stays still, tools follow only your hand, and you decide when a step is done.',
+        ru: 'Перелом случился с управлением. Первая версия доделывала работу за игрока и сама двигала камеру, от этого укачивало. Теперь камера стоит на месте, инструмент идёт только за рукой, а закончить шаг решает сам игрок.'
+      },
+      me: {
+        en: 'To turn seven short sketches into one workshop where each craft is done from start to finish. The main rule is mine: the game never does the work for you. So are the changing daylight, the sewing machine you guide by hand, two separate boards for a two-colour print, the dark studio and the arrow menu.',
+        ru: 'Превратить семь коротких набросков в одну мастерскую, где каждое ремесло проходится целиком. Главное правило моё: игра ничего не делает за игрока. Ещё я придумал смену света в течение дня, шитьё, где ткань ведёшь сам, две доски для двухцветной гравюры, тёмную студию и меню стрелками.'
+      },
+      ai: {
+        en: 'Studied craft videos and suggested the steps, then built the code, sound, light, texts and tests. They made 16 models in Blender and 5 in Meshy. The 2D art was made in Gemini from their prompts.',
+        ru: 'Изучили ролики о ремёслах и предложили этапы, затем собрали код, звук, свет, тексты и тесты. Сделали 16 моделей в Blender и 5 в Meshy. 2D-арт создан в Gemini по их промптам.'
+      },
+      test: {
+        en: 'I played all five crafts on a PC, tested the game on a Galaxy Z Fold 5, and sent notes with screenshots after each round. A bot played every craft from start to finish. Playtests with other people come next.',
+        ru: 'Я играл во все пять дел на компьютере, проверял игру на Galaxy Z Fold 5 и после каждого круга писал правки со снимками экрана. Бот проходил каждое дело от начала до конца. Плейтесты с другими людьми впереди.'
+      },
+      cut: {
+        en: 'Automatic finishing, because it took the work away from the player. Camera moves, because they caused motion sickness. My own idea of a greyed-out Done button, because it got in the way.',
+        ru: 'Автоматическое доделывание: оно отнимало работу у игрока. Движение камеры: от него укачивало. Мою же идею с серой кнопкой «Готово»: она мешала.'
+      },
+      tools: { en: 'Claude Code, Three.js, Blender, Gemini, Meshy', ru: 'Claude Code, Three.js, Blender, Gemini, Meshy' }
+    },
+    shots: [
+      { src: 'media/workshop/7-before-after.jpg', en: 'Clean an old painting, then pull the line back to compare', ru: 'Очистите старую картину и сравните, как было и как стало' },
+      { src: 'media/workshop/2-print.jpg', en: 'Carve the board and peel off your print', ru: 'Вырежьте доску и снимите с неё отпечаток' },
+      { src: 'media/workshop/4-boot.jpg', en: 'Clean and polish a worn boot', ru: 'Отмойте и начистите старый сапог' },
+      { src: 'media/workshop/3-book.jpg', en: 'Bind an old book and press gold into the leather', ru: 'Переплетите старую книгу и вытисните золото на коже' }
+    ]
   }
 ];
 
