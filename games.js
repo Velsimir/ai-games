@@ -20,7 +20,7 @@ window.GAMES = [
     },
     phone: { en: 'On a phone, hold it sideways.', ru: 'На телефоне держите его горизонтально.' },
     made: {
-      time: { en: '3 days, about 4-5 hours of my time', ru: '3 дня, около 4-5 часов моего времени' },
+      time: { en: '3 days', ru: '3 дня' },
       before: { src: 'media/scrap-pop/before.jpg', en: 'Grey shapes and a tuning panel to find the mechanic', ru: 'Серые фигуры и панель настройки, чтобы найти механику' },
       after: { src: 'media/scrap-pop/punch.jpg', en: 'The same rule in a comic-book scrapyard', ru: 'То же правило на свалке из комикса' },
       turned: {
@@ -65,7 +65,7 @@ window.GAMES = [
     phone: { en: 'On a phone, swipe to change side and hold to fire. Any orientation works.', ru: 'На телефоне: свайп меняет сторону, зажатие стреляет. Держите как удобно.' },
     how: { en: 'How I made DAMKA', ru: 'Как я сделал «Дамку»' },
     made: {
-      time: { en: '2 days, about 4-6 hours of my time', ru: '2 дня, около 4-6 часов моего времени' },
+      time: { en: '2 days', ru: '2 дня' },
       before: { src: 'media/damka/before.jpg', en: 'Day one: counters, a health bar and a busy board', ru: 'Первый день: счётчики, полоса здоровья и пёстрая доска' },
       after: { src: 'media/damka/2.jpg', en: 'Day two: a clean screen, and the boss itself cracks', ru: 'Второй день: чистый экран, а трескается сам босс' },
       turned: {
@@ -108,7 +108,7 @@ window.GAMES = [
     phone: { en: 'On a phone, drag tiles with a finger and pinch to zoom.', ru: 'На телефоне тяните кости пальцем, масштаб меняется щипком.' },
     how: { en: 'How I made TRIODOMINO', ru: 'Как я сделал «Триодомино»' },
     made: {
-      time: { en: 'A quick prototype, almost none of my time', ru: 'Быстрый прототип, моего времени почти не ушло' },
+      time: { en: 'A quick prototype', ru: 'Быстрый прототип' },
       turned: {
         en: 'This is a prototype of turn-based multiplayer. The hard part was secrets: only the room host has everyone\'s tiles, and they are never sent to the other players. If you lose connection, you come back to the same seat with the same tiles.',
         ru: 'Это прототип пошагового мультиплеера. Самым сложным были секреты: все кости знает только создатель комнаты, а остальным игрокам чужие кости не отправляются. Если связь оборвалась, вы возвращаетесь на своё место с теми же костями.'
