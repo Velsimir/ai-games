@@ -132,6 +132,7 @@ window.GAMES = [
     name: { en: 'THE WORKSHOP', ru: 'МАСТЕРСКАЯ' },
     inside: { en: 'Inside THE WORKSHOP', ru: 'Что внутри «Мастерской»' },
     play: 'workshop/',
+    itch: 'https://velsimir.itch.io/the-workshop',
     poster: 'media/workshop/poster.jpg',
     video: 'media/workshop/gameplay.mp4',
     pitch: {
