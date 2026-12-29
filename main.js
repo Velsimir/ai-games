@@ -78,9 +78,11 @@
     return n;
   };
 
+  const away = (a, url) => Object.assign(a, { href: url, target: '_blank', rel: 'noopener' });
+
   function screen(game) {
     const a = make('a', 'screen');
-    a.href = game.play;
+    away(a, game.play);
     a.setAttribute('aria-label', game.title);
     const img = make('img');
     img.src = game.poster;
@@ -101,7 +103,7 @@
     const panel = make('div', 'panel');
     const buttons = make('div', 'buttons');
     const play = make('a', 'btn', TEXT[lang].play);
-    play.href = game.play;
+    away(play, game.play);
     buttons.append(play);
     if (game.itch) {
       const itch = make('a', 'btn alt', 'itch.io');

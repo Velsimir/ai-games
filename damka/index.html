@@ -121,5 +121,6 @@ const font = document.fonts.load('700 20px "Exo 2"', 'Дамка Damka 012345678
 await Promise.race([font, new Promise((ok) => setTimeout(ok, 2500))]);
 try { await import('./js/main.js'); } catch (e) { console.error(e); window.boot.fail(); }
 </script>
+<script src="../full.js" data-keys data-skip="#bsound" data-top="13px" data-right="76px" data-pause="#pause,#title,#end"></script>
 </body>
 </html>

@@ -21,6 +21,7 @@ Examples of my agents and skills: [unity-claude-agents](https://github.com/Velsi
 1. Put the build in its own folder with `index.html` inside. Paths must be relative, libraries local.
 2. Put a poster, screenshots and a muted `gameplay.mp4` in `media/<game>/`.
 3. Add an entry to `games.js`. The `made` block holds the time, the before and after shots and who did what. The first entry opens by default, the arrows switch between games, `#<id>` links to one.
-4. Add its colours to `style.css` as `:root[data-game=<id>]`.
+4. Add `<script src="../full.js"></script>` before `</body>`: the first press turns on full screen. Its `data-` settings are in the other games.
+5. Add its colours to `style.css` as `:root[data-game=<id>]`.
 
 To run it locally, serve the folder with any static server, for example `python -m http.server`.
