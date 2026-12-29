@@ -8,6 +8,7 @@ Browser games I build with AI agents. Play them here: **https://velsimir.github.
 | --- | --- |
 | [SCRAP POP](https://velsimir.github.io/ai-games/scrap-pop/) | First-person shooter where every robot is a match-3 puzzle. Five short levels with a boss, plus an endless mode. Desktop and phone. |
 | [DAMKA](https://velsimir.github.io/ai-games/damka/) | Endless runner on a checkerboard crossed with a boss shooter. Take porcelain chess pieces, then fire the stack at the boss. Desktop and phone. |
+| [TRIODOMINO](https://velsimir.github.io/ai-games/triodomino/) | Online dominoes with triangles for 2-4 players. Invite friends by link or play against a bot. Desktop and phone. |
 
 Every game goes through the same loop: mix mechanics, build a prototype on primitives, play it, try
 different art styles, then move to production in Three.js or Unity. If it is not fun, the loop starts

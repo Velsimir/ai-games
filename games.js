@@ -84,6 +84,47 @@ window.GAMES = [
       { src: 'media/damka/3.jpg', en: 'Every boss attacks its own way: the knight lands right on the board', ru: 'Каждый босс бьёт по-своему: конь прыгает прямо на доску' },
       { src: 'media/damka/4.jpg', en: 'Then they shatter into real pieces', ru: 'А потом разлетаются на куски' }
     ]
+  },
+  {
+    id: 'triodomino',
+    title: 'TRIODOMINO',
+    name: { en: 'TRIODOMINO', ru: 'ТРИОДОМИНО' },
+    inside: { en: 'Inside TRIODOMINO', ru: 'Что внутри «Триодомино»' },
+    play: 'triodomino/',
+    poster: 'media/triodomino/poster.jpg',
+    video: 'media/triodomino/gameplay.mp4',
+    pitch: {
+      en: 'Online dominoes with triangles for 2-4 players. Send friends a link and play from any browser, or start a match against a bot right now.',
+      ru: 'Домино с треугольными костями на 2-4 игроков по сети. Отправь друзьям ссылку и играйте прямо в браузере или сразу начни партию с ботом.'
+    },
+    facts: {
+      en: ['Online, 2-4 players, or a bot', 'Browser, no install', 'Desktop and phone'],
+      ru: ['По сети на 2-4 игроков или с ботом', 'В браузере, без установки', 'Компьютер и телефон']
+    },
+    controls: {
+      en: [['Drag', 'place a tile'], ['Click', 'pick a tile, then a spot'], ['Wheel', 'zoom the table']],
+      ru: [['Тянуть', 'поставить кость'], ['Клик', 'выбрать кость, затем место'], ['Колесо', 'масштаб стола']]
+    },
+    phone: { en: 'On a phone, drag tiles with a finger and pinch to zoom.', ru: 'На телефоне тяните кости пальцем, масштаб меняется щипком.' },
+    how: { en: 'How I made TRIODOMINO', ru: 'Как я сделал «Триодомино»' },
+    made: {
+      time: { en: 'A quick prototype, almost none of my time', ru: 'Быстрый прототип, моего времени почти не ушло' },
+      turned: {
+        en: 'This is a prototype of turn-based multiplayer. The hard part was secrets: only the room host has everyone\'s tiles, and they are never sent to the other players. If you lose connection, you come back to the same seat with the same tiles.',
+        ru: 'Это прототип пошагового мультиплеера. Самым сложным были секреты: все кости знает только создатель комнаты, а остальным игрокам чужие кости не отправляются. Если связь оборвалась, вы возвращаетесь на своё место с теми же костями.'
+      },
+      me: { en: 'To make a board game for my friends that opens from a link. The look of a boxed game on a blue table, the turn timer, quick reactions and coming back to a match.', ru: 'Сделать настольную игру для друзей, которая открывается по ссылке. Вид настольной игры из коробки на синем столе, таймер хода, быстрые реакции и возврат в партию.' },
+      ai: { en: 'Studied the networking library, then wrote the rules, multiplayer, table, sounds, bot and tests. They also turned this work into a reusable multiplayer agent.', ru: 'Изучили сетевую библиотеку, затем написали правила, мультиплеер, стол, звуки, бота и тесты. Из этой работы собрали агента, который добавляет мультиплеер в другие игры.' },
+      test: { en: 'Three browsers played a full match to 400 points over the internet. After every move a test compared the table on all screens and looked for leaked tiles.', ru: 'Три браузера сыграли через интернет полную партию до 400 очков. После каждого хода тест сравнивал стол на всех экранах и искал утечку чужих костей.' },
+      cut: { en: 'Turning tiles by hand. A full check showed that a tile never fits the same spot in two different ways, so the game turns it for you.', ru: 'Ручной поворот костей. Полный перебор показал, что кость не подходит к одному месту двумя разными способами, поэтому игра поворачивает её сама.' },
+      tools: { en: 'Claude Code, Three.js, PurrNet Cheetah, Playwright', ru: 'Claude Code, Three.js, PurrNet Cheetah, Playwright' }
+    },
+    shots: [
+      { src: 'media/triodomino/1.jpg', en: 'Pick a tile and the table shows where it fits', ru: 'Выберите кость, и стол покажет, куда она подходит' },
+      { src: 'media/triodomino/2.jpg', en: 'Two to four players, with bots in empty seats', ru: 'От двух до четырёх игроков, свободные места занимают боты' },
+      { src: 'media/triodomino/3.jpg', en: 'Friends join by a link or a code', ru: 'Друзья входят по ссылке или коду' },
+      { src: 'media/triodomino/4.jpg', en: 'After a round everyone shows the tiles they have left', ru: 'После раунда все показывают оставшиеся кости' }
+    ]
   }
 ];
 

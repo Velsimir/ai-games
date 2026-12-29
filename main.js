@@ -126,7 +126,8 @@
     const t = TEXT[lang], c = game.made;
     document.getElementById('madeTitle').textContent = game.how ? game.how[lang] : t.made + game.title;
     document.getElementById('time').replaceChildren(make('b', '', c.time[lang]), make('span', '', t.scope));
-    document.getElementById('pair').replaceChildren(...['before', 'after'].map((k) => {
+    document.getElementById('pair').hidden = !c.before;
+    document.getElementById('pair').replaceChildren(...(c.before ? ['before', 'after'] : []).map((k) => {
       const f = make('figure');
       const img = make('img');
       Object.assign(img, { src: c[k].src, alt: c[k][lang], loading: 'lazy', width: 1280, height: 720 });
