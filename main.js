@@ -112,12 +112,12 @@
     const box = make('article', 'game');
     const panel = make('div', 'panel');
     const buttons = make('div', 'buttons');
-    const play = make('a', 'btn', TEXT[lang].play);
-    away(play, game.play);
+    const play = make('a', 'btn out', TEXT[lang].play);
+    away(play, game.play).title = TEXT[lang].tab;
     buttons.append(play);
     if (game.itch) {
       const itch = make('a', 'btn alt out', 'itch.io');
-      Object.assign(itch, { href: game.itch, target: '_blank', rel: 'noopener', title: TEXT[lang].tab });
+      away(itch, game.itch).title = TEXT[lang].tab;
       buttons.append(itch);
     }
     const facts = make('ul', 'facts');
