@@ -19,6 +19,11 @@
       before: 'Before',
       after: 'After',
       scope: 'This is the time to prototype the idea and find a mechanic worth playing. A full game takes many times longer.',
+      bench: 'Tools for design decisions',
+      benchLead: 'When a mechanic is hard to judge in words, I ask agents to build a small HTML page for that one question: variants side by side, sliders or an editor. I play, compare and move the best one into the game.',
+      chose: 'What I chose',
+      tab: 'Opens in a new tab',
+      kits: ['Before', 'Guitar'],
       ads: 'Playable ads',
       adsLead: 'I also build playable ads: short interactive versions of a game that people try right inside the ad. Mobile games I made them for:',
       port: 'Need it on another engine?',
@@ -51,6 +56,11 @@
       before: 'Было',
       after: 'Стало',
       scope: 'Это время на прототип: проверить идею и найти интересную механику. Полноценная игра занимает кратно больше.',
+      bench: 'Инструменты для решений',
+      benchLead: 'Когда механику трудно оценить на словах, я прошу агентов собрать под этот вопрос маленькую HTML-страницу: варианты рядом, ползунки или редактор. Играю, сравниваю и переношу лучшее в игру.',
+      chose: 'Что я выбрал',
+      tab: 'Откроется в новой вкладке',
+      kits: ['Раньше', 'Гитара'],
       ads: 'Плееблы',
       adsLead: 'Ещё я делаю плееблы: короткие интерактивные версии игры, в которые играют прямо в рекламе. Мобильные игры, для которых я их собирал:',
       port: 'Нужен другой движок?',
@@ -106,8 +116,8 @@
     away(play, game.play);
     buttons.append(play);
     if (game.itch) {
-      const itch = make('a', 'btn alt', 'itch.io');
-      itch.href = game.itch;
+      const itch = make('a', 'btn alt out', 'itch.io');
+      Object.assign(itch, { href: game.itch, target: '_blank', rel: 'noopener', title: TEXT[lang].tab });
       buttons.append(itch);
     }
     const facts = make('ul', 'facts');
@@ -164,6 +174,65 @@
       keys.append(d);
     });
     frames.after(keys, make('p', 'phone', game.phone[lang]));
+  }
+
+  let kit = 1, voice = null;
+
+  function hear(tool, id) {
+    voice?.pause();
+    voice = new Audio(tool.kits[kit] + id + '.wav');
+    voice.volume = 0.8;
+    voice.play().catch(() => {});
+  }
+
+  function pads(tool, lang) {
+    const box = make('div', 'pads'), pick = make('div', 'kits'), keys = make('div', 'hits');
+    const mark = () => [...pick.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === kit)));
+    let last = tool.sounds[0][0];
+    TEXT[lang].kits.forEach((name, i) => {
+      const b = make('button', '', name);
+      b.type = 'button';
+      b.addEventListener('click', () => { kit = i; mark(); hear(tool, last); });
+      pick.append(b);
+    });
+    tool.sounds.forEach(([id, en, ru]) => {
+      const b = make('button', '', lang === 'ru' ? ru : en);
+      b.type = 'button';
+      b.addEventListener('click', () => { last = id; hear(tool, id); });
+      keys.append(b);
+    });
+    mark();
+    box.append(pick, keys);
+    return box;
+  }
+
+  function clip(tool) {
+    const v = make('video');
+    Object.assign(v, { src: tool.video, poster: tool.poster, muted: true, loop: true, playsInline: true, preload: 'none', width: 960, height: 540 });
+    v.setAttribute('muted', '');
+    v.setAttribute('aria-hidden', 'true');
+    if (!calm) reel.observe(v);
+    return v;
+  }
+
+  const reel = new IntersectionObserver((list) => list.forEach((e) => {
+    if (e.isIntersecting) e.target.play().catch(() => {});
+    else e.target.pause();
+  }), { rootMargin: '120px' });
+
+  function bench(lang) {
+    reel.disconnect();
+    document.getElementById('tests').replaceChildren(...window.TOOLS.map((tool) => {
+      const t = tool[lang], box = make('article', 'test'), choice = make('p', 'chose');
+      choice.append(make('b', '', TEXT[lang].chose), t.chose);
+      box.append(tool.sounds ? pads(tool, lang) : clip(tool), make('p', 'from', t.from), make('h3', '', t.ask), make('p', '', t.tool), choice);
+      if (tool.open) {
+        const a = make('a', 'link', t.open);
+        a.href = tool.open;
+        box.append(a);
+      }
+      return box;
+    }));
   }
 
   let tongue = 'en';
@@ -230,10 +299,12 @@
     tongue = lang;
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-t]').forEach((n) => { n.textContent = t[n.dataset.t]; });
+    document.querySelectorAll('a.out').forEach((n) => { n.title = t.tab; });
     ['en', 'ru'].forEach((l) => document.getElementById(l).setAttribute('aria-pressed', String(l === lang)));
     document.getElementById('deck').setAttribute('aria-label', t.games);
     ['prev', 'next'].forEach((id) => document.getElementById(id).setAttribute('aria-label', t[id]));
     show(0);
+    bench(lang);
     document.getElementById('adsList').replaceChildren(...window.PLAYABLES.map(([name, url]) => {
       const li = make('li');
       const a = make('a', '', name);

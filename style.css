@@ -52,6 +52,16 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;tex
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 28px;border:4px solid var(--ink);border-radius:16px;background:var(--red);color:var(--ink);font:400 18px/1.15 "Dela Gothic One",Onest,"Arial Black",system-ui,sans-serif;text-decoration:none;box-shadow:4px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
 .btn:hover{transform:translate(2px,2px);box-shadow:2px 3px 0 var(--ink)}
 .btn:active{transform:translate(4px,5px);box-shadow:none}
+.out::after{content:"\2197\FE0E"/"";display:inline-block;margin-left:.4em;font-family:"Segoe UI Symbol",system-ui,sans-serif;font-weight:700;line-height:1;transition:transform .16s}
+.link.out{padding:2px 4px;margin-left:-4px;border-radius:6px;transition:background-color .16s,color .16s}
+.btn.out{transition:transform .12s,box-shadow .12s,background-color .16s,color .16s}
+@media(hover:hover){
+.out:hover::after{transform:translate(3px,-3px)}
+.link.out:hover{background:var(--ink);color:#fff}
+.how .btn.out:hover{background:var(--ink);color:var(--sun)}
+.panel .btn.out:hover{background:var(--line);color:var(--paper)}
+}
+.out:focus-visible::after{transform:translate(3px,-3px)}
 .buttons{display:flex;flex-wrap:wrap;gap:12px}
 .panel .btn{border-color:var(--line);background:var(--act);color:var(--on-act);box-shadow:4px 5px 0 var(--line)}
 .panel .btn:hover{box-shadow:2px 3px 0 var(--line)}
@@ -98,7 +108,26 @@ li h3{font-size:20px;margin-bottom:8px}
 .cta span{flex:1 1 300px;max-width:58ch}
 .how .btn{background:var(--sun)}
 .ads p,.port p{max-width:62ch;margin-top:16px}
-.ads{background:var(--paper);padding-top:0}
+.bench{transition:background-color .35s}
+.bench .lead{max-width:62ch;margin-top:16px}
+.tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;margin-top:32px}
+.test{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.test video,.pads{width:100%;aspect-ratio:16/9;border:4px solid var(--line);border-radius:14px;background:var(--line)}
+.test video{height:auto;object-fit:cover}
+.test h3{font-size:21px}
+.test .from{margin-top:6px;font-weight:800}
+.chose{padding-top:12px;border-top:3px solid var(--line);width:100%}
+.chose b{display:block;font-weight:800}
+.test .link{display:inline-flex;align-items:center;min-height:44px}
+.pads{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:10px;min-height:min-content}
+.kits,.hits{display:grid;gap:8px}
+.kits{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hits{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(48px,1fr)}
+.pads button{min-height:44px;padding:4px;border:0;border-radius:9px;font:800 15px/1.15 Onest,system-ui,sans-serif;color:var(--ink);background:var(--paper);cursor:pointer;touch-action:manipulation}
+.kits button{color:#fff;background:#ffffff26}
+.kits button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.hits button:active{background:var(--sun);transform:scale(.96)}
+.ads{background:var(--paper)}
 .ads ul{display:flex;flex-wrap:wrap;gap:4px 28px;list-style:none;margin:16px 0 0;padding:0}
 .ads a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
 .port{background:var(--ink);color:#fff}
@@ -107,5 +136,7 @@ footer p{font:400 clamp(20px,2.2vw,28px)/1.15 "Dela Gothic One",Onest,"Arial Bla
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}ol{grid-template-columns:repeat(2,minmax(0,1fr))}.keys{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.frames,.pair,.case,ol{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{grid-template-columns:minmax(0,1fr);padding:16px}.panel .buttons .btn{flex:1 1 100%}.game{box-shadow:5px 6px 0 var(--line)}}
 @media(max-width:1420px){.prev{left:-14px}.next{right:-18px}}
+@media(max-width:900px){.tests{grid-template-columns:minmax(0,560px)}}
+@media(max-width:1200px){.pads{aspect-ratio:auto}}
 @media(max-width:560px){.turn{width:48px;height:48px}.prev{left:-8px}.next{right:-12px}}
-@media(prefers-reduced-motion:reduce){.btn,.turn,.dots button::before,body,.shots{transition:none}}
+@media(prefers-reduced-motion:reduce){.out,.out::after,.btn,.btn.out,.link.out,.turn,.dots button::before,body,.shots{transition:none}}

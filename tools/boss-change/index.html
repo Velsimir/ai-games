@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../../damka/">
+<title>DAMKA: how one boss replaces another</title>
+<meta name="theme-color" content="#a9c9f8">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="../tools/boss-change/page.css">
+</head>
+<body>
+<main>
+  <header>
+    <a href="../#damka" data-t="back">All games</a>
+    <span class="lang" role="group" aria-label="Language"><button type="button" id="en">EN</button><button type="button" id="ru">RU</button></span>
+  </header>
+  <h1 data-t="h1">How should one boss replace another?</h1>
+  <p class="lead" data-t="lead"></p>
+  <div class="bar" role="group">
+    <button type="button" data-v="1" data-t="real">Game speed</button>
+    <button type="button" data-v="0.35" data-t="slow">Slow motion</button>
+    <button type="button" data-v="0" data-t="pause">Pause</button>
+  </div>
+  <p id="wait" role="status" data-t="wait">Loading the bosses...</p>
+  <div id="grid"></div>
+</main>
+<canvas id="gl"></canvas>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module" src="../tools/boss-change/page.js"></script>
+</body>
+</html>

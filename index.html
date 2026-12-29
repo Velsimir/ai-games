@@ -32,7 +32,7 @@
     <div class="intro">
       <h1 data-t="h1">Games I build with AI agents</h1>
       <p data-t="lead">I come up with the mechanic, choose the style and decide what to cut. Claude Code agents write the code, models and effects. I play every build and send it back until it feels right.</p>
-      <p><a class="link" href="https://github.com/Velsimir/unity-claude-agents" data-t="agents">See examples of my agents and skills on GitHub</a></p>
+      <p><a class="link out" target="_blank" rel="noopener" href="https://github.com/Velsimir/unity-claude-agents" data-t="agents">See examples of my agents and skills on GitHub</a></p>
     </div>
     <div class="deck" id="deck" role="group" aria-roledescription="carousel">
       <div id="featured" aria-live="polite"></div>
@@ -55,7 +55,12 @@
   <section class="band how">
     <h2 data-t="how">How a game gets made</h2>
     <ol id="steps"></ol>
-    <p class="cta"><a class="btn" href="https://github.com/Velsimir/unity-claude-agents" data-t="agentsBtn">Agents and skills on GitHub</a><span data-t="agentsNote">The open part of my library for Claude Code: agents, skills and the knowledge bases they read.</span></p>
+    <p class="cta"><a class="btn out" target="_blank" rel="noopener" href="https://github.com/Velsimir/unity-claude-agents" data-t="agentsBtn">Agents and skills on GitHub</a><span data-t="agentsNote">The open part of my library for Claude Code: agents, skills and the knowledge bases they read.</span></p>
+  </section>
+  <section class="band bench">
+    <h2 data-t="bench">Tools for design decisions</h2>
+    <p class="lead" data-t="benchLead">When a mechanic is hard to judge in words, I ask agents to build a small HTML page for that one question: variants side by side, sliders or an editor. I play, compare and move the best one into the game.</p>
+    <div class="tests" id="tests"></div>
   </section>
   <section class="band ads">
     <h2 data-t="ads">Playable ads</h2>
@@ -77,6 +82,7 @@
 </footer>
 <noscript><p class="band"><a href="scrap-pop/" target="_blank" rel="noopener">Play SCRAP POP</a> <a href="damka/" target="_blank" rel="noopener">Play DAMKA</a> <a href="triodomino/" target="_blank" rel="noopener">Play TRIODOMINO</a></p></noscript>
 <script src="games.js"></script>
+<script src="tools.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
