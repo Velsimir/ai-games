@@ -39,7 +39,8 @@ button{font:600 15px/1.2 inherit;font-family:inherit;color:inherit;border:0;back
 .go svg{width:20px;height:34px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 @media (max-aspect-ratio:1/1){.go{top:auto;bottom:calc(98px + env(safe-area-inset-bottom));width:56px;height:56px;margin:0}#prev{left:max(16px,env(safe-area-inset-left))}#next{right:max(16px,env(safe-area-inset-right))}}
 #place{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:baseline;gap:14px;min-height:58px;max-width:calc(100vw - 32px);padding:14px 26px 12px;border-radius:5px;background:linear-gradient(175deg,#f3e9d2,#dccba6);color:#5a2016;box-shadow:0 8px 24px #000a,0 1px 2px #0008;white-space:nowrap;transition:transform .2s}
-#place:hover{transform:translateX(-50%) translateY(-3px)}#place b{font:400 clamp(20px,5.4vw,25px)/1.1 Neucha,"Segoe Print","Comic Sans MS",cursive}#place small{font:400 18px/1.1 Neucha,"Segoe Print","Comic Sans MS",cursive;color:#856642}#place small.ok{color:#476f31}
+#fresh{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:46px;padding:0 20px;border-radius:23px;background:#16110dcc;color:#f4ead9;font-size:16px;white-space:nowrap}#fresh:hover{background:#2c231b}
+#place:hover{transform:translateX(-50%) translateY(-3px)}#place b{font:400 clamp(20px,5.4vw,25px)/1.1 Neucha,"Segoe Print","Comic Sans MS",cursive}#place small{font:400 18px/1.1 Neucha,"Segoe Print","Comic Sans MS",cursive;color:#856642}#place small.ok{color:#476f31}@media(max-width:430px){#place{padding:14px 14px 12px;gap:2px 10px;flex-wrap:wrap;justify-content:center}#place b{font-size:clamp(18px,5.4vw,25px)}#place small{font-size:15px}}
 #say{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
 [hidden],html[lang=ru] body [lang=en],html[lang=en] body [lang=ru]{display:none!important}
 :focus-visible{outline:3px solid #ffdf9e;outline-offset:2px}
@@ -82,10 +83,11 @@ button{font:600 15px/1.2 inherit;font-family:inherit;color:inherit;border:0;back
 <button id="quality" class="ic" data-v="auto"><b aria-hidden="true">A</b><span aria-hidden="true"><i></i><i></i><i></i></span></button>
 <button id="lang" class="ic" hidden></button>
 <button id="sound" class="ic" data-v="1"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5M21 9.5l-5 5"/></svg></button>
-<button id="home" class="ic" aria-label="В мастерскую" hidden><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5.5h4V20"/></svg><span><span lang="ru">Уйти? Начнётся сначала</span><span lang="en">Leave? You will start over</span></span></button>
+<button id="home" class="ic" aria-label="В мастерскую" hidden><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5.5h4V20"/></svg><span><span lang="ru">Уйти? Этап начнётся заново</span><span lang="en">Leave? This step will restart</span></span></button>
 <button id="again" aria-label="В мастерскую" hidden><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5.5h4V20"/></svg></button>
 <button id="prev" class="go" hidden><svg viewBox="0 0 20 34" aria-hidden="true"><path d="M16 3 4 17l12 14"/></svg></button>
 <button id="next" class="go" hidden><svg viewBox="0 0 20 34" aria-hidden="true"><path d="m4 3 12 14L4 31"/></svg></button>
+<button id="fresh" hidden><span lang="ru">Начать сначала</span><span lang="en">Start over</span></button>
 <button id="place" hidden><b></b><small hidden></small></button>
 <p id="say" aria-live="polite"></p>
 <button id="devopen" class="ic" aria-label="Панель замера времени" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 1.6M9.5 2.8h5M12 2.8V6"/></svg></button>
