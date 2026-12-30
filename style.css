@@ -55,10 +55,11 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;tex
 .btn:active{transform:translate(4px,5px);box-shadow:none}
 .out::after{content:"\2197\FE0E"/"";display:inline-block;margin-left:.4em;font-family:"Segoe UI Symbol",system-ui,sans-serif;font-weight:700;line-height:1;transition:transform .16s}
 .link.out{padding:2px 4px;margin-left:-4px;border-radius:6px;transition:background-color .16s,color .16s}
+nav .out{display:inline-block;line-height:44px;padding:0 6px;margin:0 -6px;border-radius:6px;transition:background-color .16s,color .16s}
 .btn.out{transition:transform .12s,box-shadow .12s,background-color .16s,color .16s}
 @media(hover:hover){
 .out:hover::after{transform:translate(3px,-3px)}
-.link.out:hover{background:var(--ink);color:#fff}
+.link.out:hover,nav .out:hover{background:var(--ink);color:#fff}
 .how .btn.out:hover{background:var(--ink);color:var(--sun)}
 .panel .btn.out:hover{background:var(--line);color:var(--paper)}
 }
@@ -141,4 +142,4 @@ footer p{font:400 clamp(20px,2.2vw,28px)/1.15 "Dela Gothic One",Onest,"Arial Bla
 @media(max-width:900px){.tests{grid-template-columns:minmax(0,560px)}}
 @media(max-width:1200px){.pads{aspect-ratio:auto}}
 @media(max-width:560px){.turn{width:48px;height:48px}.prev{left:-8px}.next{right:-12px}}
-@media(prefers-reduced-motion:reduce){.out,.out::after,.btn,.btn.out,.link.out,.turn,.dots button::before,body,.shots{transition:none}}
+@media(prefers-reduced-motion:reduce){.out,.out::after,.btn,.btn.out,.link.out,nav .out,.turn,.dots button::before,body,.shots{transition:none}}
