@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<base href="../../damka/">
 <title>DAMKA: how one boss replaces another</title>
 <meta name="theme-color" content="#a9c9f8">
-<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="../tools/boss-change/page.css">
+<link rel="stylesheet" href="page.css">
+<link rel="modulepreload" href="page.js">
 </head>
 <body>
 <main>
   <header>
-    <a href="../#damka" data-t="back">All games</a>
+    <a href="../../#damka" data-t="back">All games</a>
     <span class="lang" role="group" aria-label="Language"><button type="button" id="en">EN</button><button type="button" id="ru">RU</button></span>
   </header>
   <h1 data-t="h1">How should one boss replace another?</h1>
@@ -27,7 +27,6 @@
   <div id="grid"></div>
 </main>
 <canvas id="gl"></canvas>
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
-<script type="module" src="../tools/boss-change/page.js"></script>
+<script type="module" src="page.js"></script>
 </body>
 </html>
