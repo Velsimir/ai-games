@@ -90,10 +90,10 @@
 
   const away = (a, url) => Object.assign(a, { href: url, target: '_blank', rel: 'noopener' });
 
-  function screen(game) {
+  function screen(game, lang) {
     const a = make('a', 'screen');
     away(a, game.play);
-    a.setAttribute('aria-label', game.title);
+    a.setAttribute('aria-label', game.name[lang]);
     const img = make('img');
     img.src = game.poster;
     img.alt = '';
@@ -130,7 +130,7 @@
       title.replaceChildren(mark);
     }
     panel.append(title, buttons, make('p', '', game.pitch[lang]), facts);
-    box.append(screen(game), panel);
+    box.append(screen(game, lang), panel);
     return box;
   }
 
