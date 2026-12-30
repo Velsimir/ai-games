@@ -96,6 +96,7 @@ window.GAMES = [
     logo: { en: 'media/triodomino/logo-en.webp', ru: 'media/triodomino/logo-ru.webp' },
     inside: { en: 'Inside TRIODOMINO', ru: 'Что внутри «Триодомино»' },
     play: 'triodomino/',
+    itch: 'https://velsimir.itch.io/triodomino',
     poster: 'media/triodomino/poster.jpg',
     video: 'media/triodomino/gameplay.mp4',
     pitch: {
