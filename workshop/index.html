@@ -58,20 +58,27 @@ button{font:600 15px/1.2 inherit;font-family:inherit;color:inherit;border:0;back
 .act{display:flex;gap:8px;margin-top:10px}.act button{min-height:44px;padding:0 14px;border-radius:9px;background:#3a2f25;font-size:14px}.act button:hover{background:#4b3d30}
 #copy{background:#f0c983;color:#24180c;flex:1}#copy:hover{background:#ffdda0}
 #txt{width:100%;height:110px;margin-top:8px;background:#0c0a08;color:inherit;border:1px solid #4b3f33;border-radius:8px;font:13px/1.35 inherit}
-@property --p{syntax:"<number>";inherits:true;initial-value:0}
-#load{position:fixed;inset:0;z-index:30;overflow:hidden;background:#0c1418;transition:opacity .6s,--p .35s ease-out;cursor:default;--s:max(min(262vw,219vh),100vw,110vh)}
+#load{position:fixed;inset:0;z-index:30;overflow:hidden;background:#0c1418;transition:opacity .6s;cursor:default;--s:max(min(262vw,219vh),100vw,110vh)}
 #load.bye{opacity:0;pointer-events:none}
 #load div{position:absolute;left:50%;top:46%;width:var(--s);height:var(--s);transform:translate(-50%,-50%);background:url(sets/load/wall.webp) center/100% 100%}
-#load img{position:absolute;left:38.6%;top:41.45%;width:22.8%;height:17.1%;mix-blend-mode:multiply;filter:grayscale(1) contrast(.7) brightness(1.5);opacity:.2}
-#load img+img{filter:brightness(1.12);opacity:1;-webkit-mask:linear-gradient(90deg,#000 calc(var(--p)*125% - 25%),#0000 calc(var(--p)*125%));mask:linear-gradient(90deg,#000 calc(var(--p)*125% - 25%),#0000 calc(var(--p)*125%))}
+#load div>img{position:absolute;left:38.6%;top:41.45%;width:22.8%;height:17.1%;mix-blend-mode:multiply;filter:grayscale(1) contrast(.7) brightness(1.5);opacity:.2}
+#load i{position:absolute;left:38.6%;top:41.45%;width:28.5%;height:17.1%;overflow:hidden;transform:translateX(-100%);will-change:transform;-webkit-mask:linear-gradient(90deg,#000 80%,#0000);mask:linear-gradient(90deg,#000 80%,#0000)}
+#load i img{position:absolute;left:0;top:0;width:80%;height:100%;filter:brightness(1.12);transform:translateX(125%);will-change:transform}
 #load b{position:absolute;left:50%;top:65.4%;transform:translateX(-50%);padding:13px 26px 11px;border-radius:5px;background:linear-gradient(175deg,#e6dac0,#cbb992);color:#5a2016;box-shadow:0 8px 24px #000a,0 1px 2px #0008;white-space:nowrap;font:400 clamp(20px,5.4vw,25px)/1.1 Neucha,"Segoe Print","Comic Sans MS",cursive}
 #load small{display:none;position:absolute;left:50%;top:calc(65.4% + 64px);transform:translateX(-50%);width:min(320px,86vw);text-align:center;font-size:15px;color:#e8dcc4}#load.bad{cursor:pointer}#load.bad small{display:block}
 </style>
 <link rel="modulepreload" href="workshop/main.js">
 </head>
 <body>
-<div id="load" role="progressbar" aria-label="Загрузка / Loading" aria-valuemin="0" aria-valuemax="100"><div><img src="sets/load/start.webp" alt=""><img src="sets/load/start.webp" alt=""><b><span lang="ru">Мастерская</span><span lang="en">The Workshop</span></b><small><span lang="ru">Не загрузилось. Нажми, чтобы попробовать ещё раз</span><span lang="en">It did not load. Tap to try again</span></small></div></div>
-<script>addEventListener('error',function(e){var l=document.getElementById('load');if(l&&!l.classList.contains('bye')){try{var n=+sessionStorage.getItem('satisfying-retry')||0;if(Date.now()-n>30000){sessionStorage.setItem('satisfying-retry',Date.now());location.reload();return}}catch(x){}l.classList.add('bad');l.onclick=function(){location.reload()}}},true);addEventListener('unhandledrejection',function(){dispatchEvent(new Event('error'))})</script>
+<div id="load" role="progressbar" aria-label="Загрузка / Loading" aria-valuemin="0" aria-valuemax="100"><div><img src="sets/load/start.webp" alt=""><i><img src="sets/load/start.webp" alt=""></i><b><span lang="ru">Мастерская</span><span lang="en">The Workshop</span></b><small><span lang="ru">Не загрузилось. Нажми, чтобы попробовать ещё раз</span><span lang="en">It did not load. Tap to try again</span></small></div></div>
+<script>window.Bar=(function(){var el=document.getElementById('load'),K='satisfying-load',A=[],T=1,id='',t0=0;
+function mem(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
+function at(u){return .2+.58*Math.tanh(1.2*u)+.17*(1-Math.exp(-u/4))}
+function go(list,o){var r=el.querySelector('i'),m=r&&r.firstChild;if(!m||!r.animate){if(r){r.style.transform='none';m.style.transform='none'}return}o.fill='both';var n=[r.animate(list.map(function(p){return{transform:'translateX('+(p-1)*100+'%)'}}),o),m.animate(list.map(function(p){return{transform:'translateX('+(1-p)*125+'%)'}}),o)];A.forEach(function(a){a.cancel()});A=n}
+return{run:function(n,def){id=n;t0=performance.now();T=Math.max(1200,Math.min(20000,mem()[n]||def));var l=[];for(var k=0;k<=128;k++)l.push(at(k/8));A=[];go(l,{duration:16*T})},
+finish:function(){var p=A[0]?at((A[0].currentTime||0)/T):1,m=mem();m[id]=Math.round(performance.now()-t0);try{localStorage.setItem(K,JSON.stringify(m))}catch(e){}go([p,1],{duration:520,easing:'cubic-bezier(.35,0,.3,1)'});return new Promise(function(r){setTimeout(r,560)})},
+stop:function(){A.forEach(function(a){a.pause()})}}})();Bar.run('boot',6000)</script>
+<script>addEventListener('error',function(e){var l=document.getElementById('load');if(l&&!l.classList.contains('bye')){try{var n=+sessionStorage.getItem('satisfying-retry')||0;if(Date.now()-n>30000){sessionStorage.setItem('satisfying-retry',Date.now());location.reload();return}}catch(x){}l.classList.add('bad');if(window.Bar)Bar.stop();l.onclick=function(){location.reload()}}},true);addEventListener('unhandledrejection',function(){dispatchEvent(new Event('error'))})</script>
 <div id="game"></div>
 <div id="dots" aria-hidden="true"></div>
 <button id="light" class="ic" data-v="auto">
