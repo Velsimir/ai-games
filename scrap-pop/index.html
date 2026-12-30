@@ -71,6 +71,7 @@ window.boot = (() => {
   try { lang = localStorage.getItem('rmf-lang') || ''; } catch { lang = ''; }
   const ru = lang ? lang === 'ru' : /^ru/i.test(navigator.language || '');
   say.textContent = ru ? 'Загрузка' : 'Loading';
+  if (ru) box.querySelector('h1').textContent = 'ХЛАМ ХЛОП';
   balls.forEach((d, i) => { d.style.setProperty('--c', colors[i % 5]); d.style.animationDelay = `${i * 0.09}s`; });
   const show = (v) => { at = Math.max(at, Math.min(1, v)); balls.forEach((d, i) => d.style.setProperty('--k', Math.max(0, Math.min(1, at * balls.length - i)).toFixed(2))); };
   const creep = setInterval(() => show(0.42 * (1 - Math.exp((from - performance.now()) / 6000))), 120);
@@ -104,6 +105,5 @@ window.boot = (() => {
 </script>
 <div id="hud"></div><div id="msg"></div><div id="flash"></div><div id="toast"></div>
 <script type="module" src="./main.js"></script>
-<script src="../full.js" data-keys data-own data-skip="#lang,#gear,#full" data-top="8px" data-right="60px"></script>
 </body>
 </html>
