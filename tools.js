@@ -22,16 +22,16 @@ window.TOOLS = [
     video: 'media/tools/ball-drop.mp4',
     poster: 'media/tools/ball-drop.jpg',
     en: {
-      from: 'Pachinko roguelike, in development',
+      from: 'GRANDPA BELOW',
       ask: 'What happens to a ball after the drop?',
       tool: 'Three rules on one page, each one playable: balls come back, balls dig, balls fall on without a stop.',
-      chose: 'Balls that dig, in the middle. The new game grows from this version.'
+      chose: 'Balls that dig, in the middle. The game grew from this version.'
     },
     ru: {
-      from: 'Пачинко-рогалик, в разработке',
+      from: 'ДЕД ВНИЗУ',
       ask: 'Что происходит с шаром после броска?',
       tool: 'Три правила на одной странице, в каждое можно сыграть: шары возвращаются, копают землю или летят дальше без остановки.',
-      chose: 'Шары, которые копают, они в середине. Из этого варианта растёт новая игра.'
+      chose: 'Шары, которые копают, они в середине. Из этого варианта выросла игра.'
     }
   },
   {

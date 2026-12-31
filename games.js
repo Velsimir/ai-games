@@ -248,6 +248,62 @@ window.GAMES = [
       { src: 'media/farlands/3.jpg', en: 'Houses take the colours of the animal that holds the city', ru: 'Дома окрашены в цвета зверя, который держит город' },
       { src: 'media/farlands/4.jpg', en: 'Turn on any mix of six expansions', ru: 'Включайте любые из шести дополнений' }
     ]
+  },
+  {
+    id: 'grandpa-below',
+    title: 'GRANDPA BELOW',
+    name: { en: 'GRANDPA BELOW', ru: 'ДЕД ВНИЗУ' },
+    logo: { en: 'media/grandpa-below/logo-en.webp', ru: 'media/grandpa-below/logo-ru.webp' },
+    inside: { en: 'Inside GRANDPA BELOW', ru: 'Что внутри «Деда внизу»' },
+    play: 'grandpa-below/',
+    poster: 'media/grandpa-below/poster.jpg',
+    video: 'media/grandpa-below/gameplay.mp4',
+    pitch: {
+      en: 'Pachinko that digs down. Pour balls into the pipes, press the button and watch them gnaw through sand, ice, lava and honeycomb. Kuzmich the mole is looking for his grandpa, who never came back from below.',
+      ru: 'Пачинко, которое копает вниз. Насыпь шары в трубы, жми кнопку и смотри, как они грызут песок, лёд, лаву и соты. Крот Кузьмич ищет деда, который ушёл вниз и не вернулся.'
+    },
+    facts: {
+      en: ['8 balls that merge into 15 new ones', '7 places, each with its own material', 'Desktop and phone, no install'],
+      ru: ['8 шаров и 15 слияний', '7 мест, у каждого свой материал', 'Компьютер и телефон, без установки']
+    },
+    controls: {
+      en: [['Click a pipe', 'pour in a ball, hold for more'], ['Ball card', 'choose which ball to pour'], ['Red button or Space', 'drop the balls'], ['Esc', 'pause']],
+      ru: [['Клик по трубе', 'насыпать шар, держи - ещё'], ['Карточка шара', 'выбрать, какой сыпать'], ['Красная кнопка или пробел', 'пуск'], ['Esc', 'пауза']]
+    },
+    phone: { en: 'On a phone, everything is played with one finger, upright or sideways.', ru: 'На телефоне всё делается одним пальцем, держать можно и прямо, и боком.' },
+    how: { en: 'How I made GRANDPA BELOW', ru: 'Как я сделал «Деда внизу»' },
+    made: {
+      time: { en: '3 days', ru: '3 дня' },
+      before: { src: 'media/grandpa-below/before.jpg', en: 'Day one: big blocks', ru: 'Первый день: крупные блоки' },
+      after: { src: 'media/grandpa-below/after.jpg', en: 'Day three: thousands of small crumbs', ru: 'Третий день: тысячи мелких крошек' },
+      turned: {
+        en: 'The turning point was the ground. Big blocks were dull to break. I asked for crumbs as small as pixels, and digging became the fun part: balls gnaw burrows, and anything left without support falls.',
+        ru: 'Перелом случился с землёй. Крупные блоки было скучно ломать. Я попросил крошки мелкие, как пиксели, и копать стало приятно: шары грызут норы, а всё, что осталось без опоры, падает.'
+      },
+      me: {
+        en: 'To send a pachinko machine underground with a limited supply of balls. I chose the slow pace, the pouring by pipe, the mole in a cage on chains and the feel of satisfying videos: kinetic sand, slime, crushed soap. I went through sketches of every material, ball, danger and button and kept what felt right.',
+        ru: 'Отправить автомат пачинко под землю и дать мало шаров. Я выбрал медленный темп, насыпание по трубам, крота в клети на цепях и ощущение сатисфай-роликов: кинетический песок, слайм, крошка мыла. Смотрел наброски каждого материала, шара, опасности и кнопки и оставлял то, что нравилось.'
+      },
+      ai: {
+        en: 'Wrote the code, the physics of the ground, the balance, the texts and the English version. All the art is drawn by code, and the sounds and music are made by a script.',
+        ru: 'Написали код, физику земли, баланс, тексты и английскую версию. Вся графика нарисована кодом, а звуки и музыку собрал скрипт.'
+      },
+      test: {
+        en: 'I played on a PC and on my phone and sent screenshots with notes. Bots played full dives to check the balance. Playtests with other people come next.',
+        ru: 'Я играл на компьютере и телефоне и присылал скриншоты с правками. Боты проходили спуски целиком и проверяли баланс. Проверка на других игроках впереди.'
+      },
+      cut: {
+        en: 'The slot machine that started the idea: it went to the backlog. Enemies and bosses too, because I am not sure the game needs them. Also the magnets in the factory walls and some of the objects on each layer, so you can read it at a glance.',
+        ru: 'Игровой автомат, с которого всё началось: он отложен на потом. Врагов и боссов тоже: я не уверен, что они тут нужны. А ещё магниты в стенах завода и часть предметов на пластах, чтобы уровень читался сразу.'
+      },
+      tools: { en: 'Claude Code, Canvas 2D, WebGL, Playwright', ru: 'Claude Code, Canvas 2D, WebGL, Playwright' }
+    },
+    shots: [
+      { src: 'media/grandpa-below/1.jpg', en: 'Bombs blow up the crust, ice cools the lava', ru: 'Бомбы рвут корку, лёд остужает лаву' },
+      { src: 'media/grandpa-below/2.jpg', en: 'Touch a glowing thread, and it bursts like a fuse', ru: 'Задень светящуюся нить, и она лопнет, как фитиль' },
+      { src: 'media/grandpa-below/3.jpg', en: 'Honeycombs hold frozen balls: break them out', ru: 'В сотах застыли шары: выбей их' },
+      { src: 'media/grandpa-below/4.jpg', en: 'Between dives, upgrade balls and look at the next mountains', ru: 'Между спусками улучшай шары и смотри на следующие горы' }
+    ]
   }
 ];
 

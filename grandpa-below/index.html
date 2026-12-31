@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160b2a">
+<title>Grandpa Below</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<script>
+let l='';try{l=JSON.parse(localStorage.getItem('deep-lang'))}catch{}
+if(l!=='ru'&&l!=='en')l=/^(ru|uk|be|kk)/i.test(navigator.language||'')?'ru':'en';
+const s=document.createElement('script');s.src='game-'+l+'.js';document.head.append(s);
+</script>
+<script src="../full.js" data-keys data-skip="#gear,#tune button,#shop button" data-top="12px" data-right="70px"></script>
+</body>
+</html>
