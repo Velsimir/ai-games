@@ -232,8 +232,8 @@ window.GAMES = [
         ru: 'Написали правила, ботов, мультиплеер, обучение, звуки, тексты и тесты. 3D-модели собрали скриптом в Blender по образцам из Gemini.'
       },
       test: {
-        en: 'I played on a PC and sent notes with screenshots after each round. Three browsers played full matches, and a test compared the map on all screens after every turn. Playtests with other people come next.',
-        ru: 'Я играл на компьютере и после каждого круга писал правки со снимками экрана. Три браузера проходили партии до конца, а тест сверял карту на всех экранах после каждого хода. Плейтесты с другими людьми впереди.'
+        en: 'Three browsers played full matches, and a test compared the map on all screens after every turn.',
+        ru: 'Три браузера проходили партии до конца, а тест сверял карту на всех экранах после каждого хода.'
       },
       cut: {
         en: 'The river expansion. Also the numbers that told you in advance how many points a pawn would bring: now points appear only when something is finished.',
