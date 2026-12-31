@@ -11,8 +11,8 @@
     <meta name="apple-mobile-web-app-title" content="Farlands" />
     <meta name="description" content="A tile-laying board game for 2-4 players or solo against bots. Build a floating fairy-tale kingdom in the browser." />
     <link rel="apple-touch-icon" href="./icon.png" />
-    <script type="module" crossorigin src="./assets/index-D6Uxt3gy.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DSylAtVP.css">
+    <script type="module" crossorigin src="./assets/index-LKMnruYW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BIjDGMKW.css">
   </head>
   <body data-screen="loading">
     <canvas id="game"></canvas>
@@ -80,7 +80,7 @@
               <form id="join"><input id="code" data-holder="code" data-label="codeLabel" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" /><button class="second" type="submit" data-t="join"></button></form>
             </div>
           </div>
-          <div class="links"><button id="rules" class="tag" type="button" data-t="rules"></button><a id="more" class="tag" href="../" data-t="more" hidden></a><div id="lang" class="seg" role="group" data-label="language"><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="ru" lang="ru" aria-label="Русский">RU</button></div></div>
+          <div class="links"><button id="rules" class="tag" type="button" data-t="rules"></button><a id="more" class="tag" href="../" data-t="more" hidden></a><button id="reset" class="tag" type="button" data-t="reset"></button><div id="lang" class="seg" role="group" data-label="language"><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="ru" lang="ru" aria-label="Русский">RU</button></div></div>
         </div>
       </div>
     </section>
@@ -134,6 +134,15 @@
         <p id="cost"></p>
         <button id="stay" class="primary" type="button" data-t="stay"></button>
         <button id="gone" class="link" type="button" data-t="exit"></button>
+      </div>
+    </section>
+
+    <section id="wipe" class="sheet over" hidden>
+      <div class="card slim">
+        <h2 data-t="resetTitle"></h2>
+        <p data-t="resetText"></p>
+        <button id="spare" class="primary" type="button" data-t="cancel"></button>
+        <button id="erase" class="link" type="button" data-t="resetYes"></button>
       </div>
     </section>
 

@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#123f80" />
     <title>Triodomino</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fb4'/%3E%3Cpath d='M16 6 28 26H4Z' fill='%23fff' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='13' r='1.8'/%3E%3Ccircle cx='10' cy='23' r='1.8'/%3E%3Ccircle cx='22' cy='23' r='1.8'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-CZvozr7u.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index--0oGmEj8.css">
+    <script type="module" crossorigin src="./assets/index-bka2FwMh.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C38mY1Vc.css">
   </head>
   <body data-screen="loading">
     <canvas id="game"></canvas>
@@ -55,7 +55,7 @@
           <button id="create" class="second wide" type="button" data-t="create"></button>
           <form id="join"><input id="code" data-holder="code" data-label="codeLabel" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" /><button class="second" type="submit" data-t="join"></button></form>
         </div>
-        <div class="links"><button id="rules" class="link" type="button" data-t="rules"></button><a id="more" class="link" href="../" data-t="more" hidden></a></div>
+        <div class="links"><button id="rules" class="link" type="button" data-t="rules"></button><a id="more" class="link" href="../" data-t="more" hidden></a><button id="reset" class="link" type="button" data-t="reset"></button></div>
       </div>
     </section>
 
@@ -101,6 +101,15 @@
         <p id="cost"></p>
         <button id="stay" class="primary" type="button" data-t="stay"></button>
         <button id="gone" class="link" type="button" data-t="exit"></button>
+      </div>
+    </section>
+
+    <section id="wipe" class="sheet over" hidden>
+      <div class="card slim">
+        <h2 data-t="resetTitle"></h2>
+        <p data-t="resetText"></p>
+        <button id="spare" class="primary" type="button" data-t="cancel"></button>
+        <button id="erase" class="link" type="button" data-t="resetYes"></button>
       </div>
     </section>
 

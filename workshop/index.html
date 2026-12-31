@@ -32,7 +32,7 @@ button{font:600 15px/1.2 inherit;font-family:inherit;color:inherit;border:0;back
 .ic{position:fixed;top:calc(10px + env(safe-area-inset-top));width:46px;height:46px;border-radius:50%;background:#16110db8;display:grid;place-items:center;transition:background .2s}
 .ic:hover{background:#2c231b}
 .ic svg{width:24px;height:24px;fill:none;stroke:#f4ead9;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#light{right:66px}#quality{right:120px}#quality i{width:3.5px;border-radius:2px;background:#f4ead9;opacity:.32}#quality span{display:flex;gap:3px;align-items:flex-end;height:18px}#quality i:nth-child(1){height:7px}#quality i:nth-child(2){height:12px}#quality i:nth-child(3){height:17px}#quality b{position:absolute;font:700 11px/1 inherit;top:7px;left:12px}#quality[data-v=low] i:nth-child(1),#quality[data-v=mid] i:nth-child(-n+2),#quality[data-v=high] i{opacity:1}#quality[data-v=auto] i{opacity:.75}#quality:not([data-v=auto]) b{display:none}#lang{right:174px;font:700 15px/1 inherit;font-family:inherit;color:#f4ead9}#sound{right:12px}#devopen{left:12px}
+#light{right:66px}#quality{right:120px}#quality i{width:3.5px;border-radius:2px;background:#f4ead9;opacity:.32}#quality span{display:flex;gap:3px;align-items:flex-end;height:18px}#quality i:nth-child(1){height:7px}#quality i:nth-child(2){height:12px}#quality i:nth-child(3){height:17px}#quality b{position:absolute;font:700 11px/1 inherit;top:7px;left:12px}#quality[data-v=low] i:nth-child(1),#quality[data-v=mid] i:nth-child(-n+2),#quality[data-v=high] i{opacity:1}#quality[data-v=auto] i{opacity:.75}#quality:not([data-v=auto]) b{display:none}#lang{right:174px;font:700 15px/1 inherit;font-family:inherit;color:#f4ead9}#sound{right:12px}#wipe{right:228px}#devopen{left:12px}
 #light svg{display:none}#light[data-v=auto] .a,#light[data-v=day] .d,#light[data-v=warm] .w,#light[data-v=night] .n{display:block}
 #sound[data-v="0"] .on{display:none}#sound[data-v="1"] .off{display:none}
 #home{left:12px;overflow:hidden}body:has(#devopen:not([hidden])) #home{left:66px}
@@ -50,6 +50,7 @@ button{font:600 15px/1.2 inherit;font-family:inherit;color:inherit;border:0;back
 #place{display:flex;align-items:baseline;gap:14px;min-height:58px;max-width:calc(100vw - 32px);padding:14px 26px 12px;border-radius:5px;background:linear-gradient(175deg,#f3e9d2,#dccba6);color:#5a2016;box-shadow:0 8px 24px #000a,0 1px 2px #0008;white-space:nowrap;transition:transform .2s}
 #fresh{min-height:46px;padding:0 20px;border-radius:23px;background:#16110dcc;color:#f4ead9;font-size:16px;white-space:nowrap}#fresh:hover{background:#2c231b}
 #place:hover{transform:translateY(-3px)}#place b{font:400 clamp(20px,5.4vw,25px)/1.1 Neucha,"Segoe Print","Comic Sans MS",cursive}#place small{font:400 18px/1.1 Neucha,"Segoe Print","Comic Sans MS",cursive;color:#856642}#place small.ok{color:#476f31}@media(max-width:430px){#place{padding:14px 12px 12px;gap:2px 10px;flex-wrap:wrap;justify-content:center}#place b{font-size:clamp(18px,5.4vw,25px)}#place small{font-size:15px}}@media (max-aspect-ratio:1/1){#place{max-width:calc(100vw - 140px)}}@media(max-width:350px){#place{padding:14px 6px 12px}#place b{font-size:16.5px}}
+#sure{width:min(400px,calc(100vw - 32px));padding:26px 24px 22px;border:0;border-radius:6px;background:linear-gradient(175deg,#f3e9d2,#dccba6);color:#5a2016;box-shadow:0 8px 24px #000a,0 1px 2px #0008;text-align:center}#sure::backdrop{background:#0c0a08b0}#sure b{font:400 27px/1.15 Neucha,"Segoe Print","Comic Sans MS",cursive}#sure p{margin:10px 0 20px;font-size:16px;color:#5f4632}#sure div{display:flex;gap:10px}#sure button{flex:1;min-height:48px;padding:0 10px;border-radius:24px;font-size:16px}#keep{background:#24180c;color:#f4ead9}#keep:hover{background:#3a2a19}#lose{background:#a93a28;color:#fff4dd}#lose:hover{background:#bf4632}
 #say{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
 [hidden],html[lang=ru] body [lang=en],html[lang=en] body [lang=ru]{display:none!important}
 :focus-visible{outline:3px solid #ffdf9e;outline-offset:2px}
@@ -98,6 +99,8 @@ stop:function(){A.forEach(function(a){a.pause()})}}})();Bar.run('boot',6000)</sc
 </button>
 <button id="quality" class="ic" data-v="auto"><b aria-hidden="true">A</b><span aria-hidden="true"><i></i><i></i><i></i></span></button>
 <button id="lang" class="ic" hidden></button>
+<button id="wipe" class="ic" hidden><svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10.3 10.5v5.5M13.7 10.5v5.5"/></svg></button>
+<dialog id="sure" aria-labelledby="sureq"><b id="sureq"><span lang="ru">Точно сбросить прогресс?</span><span lang="en">Reset your progress?</span></b><p><span lang="ru">Готовые работы и начатые этапы пропадут. Вернуть их не получится.</span><span lang="en">Finished pieces and steps in progress will be gone. This cannot be undone.</span></p><div><button id="keep"><span lang="ru">Отмена</span><span lang="en">Cancel</span></button><button id="lose"><span lang="ru">Да, сбросить</span><span lang="en">Yes, reset</span></button></div></dialog>
 <button id="sound" class="ic" data-v="1"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5M21 9.5l-5 5"/></svg></button>
 <button id="home" class="ic" aria-label="В мастерскую" hidden><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5.5h4V20"/></svg><span><span lang="ru">Уйти? Этап начнётся заново</span><span lang="en">Leave? This step will restart</span></span></button>
 <button id="again" aria-label="В мастерскую" hidden><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5.5h4V20"/></svg></button>
@@ -118,6 +121,6 @@ stop:function(){A.forEach(function(a){a.pause()})}}})();Bar.run('boot',6000)</sc
 <textarea id="txt" aria-label="Замеры текстом" hidden></textarea>
 </section>
 <script type="module" src="workshop/main.js"></script>
-<script src="../full.js" data-keys data-skip="#lang,#sound,#light,#quality" data-top="64px" data-right="13px"></script>
+<script src="../full.js" data-keys data-skip="#lang,#sound,#light,#quality,#wipe,#sure button" data-top="64px" data-right="13px"></script>
 </body>
 </html>
