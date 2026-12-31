@@ -199,6 +199,7 @@ window.GAMES = [
     logo: { en: 'media/farlands/logo-en.webp', ru: 'media/farlands/logo-ru.webp' },
     inside: { en: 'Inside FARLANDS', ru: 'Что внутри «Тридевять»' },
     play: 'farlands/',
+    itch: 'https://velsimir.itch.io/farlands',
     poster: 'media/farlands/poster.jpg',
     video: 'media/farlands/gameplay.mp4',
     pitch: {
