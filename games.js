@@ -256,6 +256,7 @@ window.GAMES = [
     logo: { en: 'media/grandpa-below/logo-en.webp', ru: 'media/grandpa-below/logo-ru.webp' },
     inside: { en: 'Inside GRANDPA BELOW', ru: 'Что внутри «Деда внизу»' },
     play: 'grandpa-below/',
+    itch: 'https://velsimir.itch.io/grandpa-below',
     poster: 'media/grandpa-below/poster.jpg',
     video: 'media/grandpa-below/gameplay.mp4',
     pitch: {
