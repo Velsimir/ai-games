@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#5db8f5" />
+    <title>Farlands</title>
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Farlands" />
+    <meta name="description" content="A tile-laying board game for 2-4 players or solo against bots. Build a floating fairy-tale kingdom in the browser." />
+    <link rel="apple-touch-icon" href="./icon.png" />
+    <script type="module" crossorigin src="./assets/index-YqFKoj6d.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BagE5MnH.css">
+  </head>
+  <body data-screen="loading">
+    <canvas id="game"></canvas>
+
+    <div id="hud">
+      <div id="top">
+        <div id="seats"></div>
+        <div id="tools">
+          <div id="status"><button id="season" class="chip" type="button" hidden><i></i><span></span></button></div>
+          <button id="burger" class="icon" type="button" data-label="options" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
+          <button id="fit" class="icon" type="button" data-label="fit" hidden><svg viewBox="0 0 24 24"><path d="M5 5h6v6H5zM13 5h6v6h-6zM5 13h6v6H5zM13 13h6v6h-6z" /></svg></button>
+          <div id="extra">
+          <button id="full" class="icon" type="button" data-label="full"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" /></svg></button>
+          <button id="mute" class="icon" type="button" data-label="sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" class="solid" /><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11" /><path class="off" d="m16 9.500 5 5m0-5-5 5" /></svg></button>
+          <button id="help" class="icon" type="button" data-label="help">?</button>
+          <button id="exit" class="icon" type="button" data-label="exit"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9" /></svg></button>
+          </div>
+        </div>
+      </div>
+      <div id="feed" role="status"></div>
+      <div id="hints" aria-live="polite"></div>
+      <div id="seatspots"></div>
+      <div id="pops"></div>
+      <div id="ring"></div>
+      <div id="acts" hidden>
+        <button id="done" type="button" data-label="set"><svg viewBox="0 0 24 24"><path d="m5 12.500 4.800 5L19.500 7" /></svg></button>
+        <button id="undo" type="button" data-label="undo"><svg viewBox="0 0 24 24"><path d="m6.500 6.500 11 11m0-11-11 11" /></svg></button>
+        <button id="turn" type="button" data-label="rotate"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.200-5.100M17.500 3v4.500H13" /></svg></button>
+      </div>
+      <div id="bench" hidden><b></b><span></span><button id="skip" type="button" data-t="noPawn"></button></div>
+      <div id="crew"></div>
+      <section id="coach" hidden aria-live="polite"><p id="say"></p><div><button id="quitLesson" type="button"></button><small id="stepOf"></small><button id="back" type="button" data-t="back"></button><button id="onward" type="button"></button></div></section>
+      <canvas id="veil"></canvas>
+      <div id="worth"></div>
+      <div id="side"><button id="orders" type="button" hidden><strong data-t="orders"></strong><span id="aims"></span></button><div id="own"></div></div>
+      <div id="hint"></div>
+      <div id="dock">
+        <div id="slot"><span id="left"></span></div>
+        <button id="emoji" class="icon big" type="button" data-label="reaction"><svg class="paint" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffc83d"/><path d="M7 13.500h10a5 5 0 0 1-10 0Z" fill="#fff"/><circle cx="8.500" cy="9.500" r="1.200" fill="#33203f" stroke="none"/><circle cx="15.500" cy="9.500" r="1.200" fill="#33203f" stroke="none"/></svg></button>
+      </div>
+    </div>
+
+    <div id="palette" hidden></div>
+    <div id="tip" role="tooltip" hidden></div>
+
+    <section id="menu" class="sheet">
+      <div id="front">
+        <header id="sign"><h1 data-t="game"></h1><p data-t="lead"></p></header>
+        <div id="planks">
+          <p id="notice" class="notice" hidden></p>
+          <div id="alone">
+            <button id="solo" class="primary" type="button" data-t="solo"></button>
+            <button id="learn" class="second wide" type="button" data-t="learn"></button>
+            <button id="pals" class="second" type="button" data-t="friends"></button>
+          </div>
+          <div id="board">
+            <div id="boardHead"><h2 data-t="friends"></h2><button id="unpals" type="button" data-label="close">✕</button></div>
+            <label class="field"><span data-t="yourName"></span><input id="name" maxlength="14" autocomplete="nickname" enterkeyhint="go" /></label>
+            <div id="invited" hidden>
+              <button id="accept" class="primary" type="button"><span data-t="accept"></span> <b></b></button>
+              <button id="decline" class="link" type="button" data-t="decline"></button>
+            </div>
+            <div id="choices">
+              <button id="create" class="second wide" type="button" data-t="create"></button>
+              <form id="join"><input id="code" data-holder="code" data-label="codeLabel" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" /><button class="second" type="submit" data-t="join"></button></form>
+            </div>
+          </div>
+          <div class="links"><button id="rules" class="tag" type="button" data-t="rules"></button><a id="more" class="tag" href="../" data-t="more" hidden></a><div id="lang" class="seg" role="group" data-label="language"><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="ru" lang="ru" aria-label="Русский">RU</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="wait" class="sheet"><div class="card slim"><div class="spin"></div><p id="waiting" data-t="loading"></p><button id="cancel" class="link" type="button" hidden data-t="cancel"></button></div></section>
+
+    <section id="lobby" class="sheet">
+      <div class="card">
+        <h2 id="soloHead" data-t="soloHead"></h2>
+        <div class="code"><span data-t="codeLabel"></span><b id="room"></b></div>
+        <button id="copy" class="second wide" type="button" data-t="copy"></button>
+        <ul id="people"></ul>
+        <div class="option"><span data-t="beast"></span><div id="beasts" role="group" data-label="beast"></div></div>
+        <div class="option"><span data-t="extras"></span><button id="extras" class="second wide" type="button"></button></div>
+        <div class="option"><span data-t="length"></span><div id="length" role="group" class="seg" data-label="length"></div></div>
+        <div class="option"><span data-t="fields"></span><div id="fields" role="group" class="seg" data-label="fields"></div></div>
+        <div class="option"><span data-t="tips"></span><div id="tips" role="group" class="seg" data-label="tips"></div></div>
+        <div class="option" id="clock"><span data-t="timer"></span><div id="timer" role="group" class="seg" data-label="timer"></div></div>
+        <button id="start" class="primary" type="button" data-t="start"></button>
+        <p id="why" class="muted"></p>
+        <p id="keep" class="notice" hidden data-t="keep"></p>
+        <button id="quit" class="link" type="button" data-t="leaveRoom"></button>
+      </div>
+    </section>
+
+    <section id="result" class="sheet over">
+      <div class="card broad">
+        <h2 id="title"></h2>
+        <p id="subtitle" class="lead"></p>
+        <table id="score"><thead></thead><tbody></tbody></table>
+        <ul id="tasks"></ul>
+        <p id="ending" class="muted" data-t="ending"></p>
+        <div class="row"><button id="next" class="primary" type="button"></button><button id="peek" class="second" type="button" data-t="peek"></button></div>
+        <button id="leave" class="link" type="button" data-t="leaveRoom"></button>
+      </div>
+    </section>
+    <button id="unpeek" class="primary" type="button" hidden data-t="unpeek"></button>
+
+    <section id="lost" class="sheet over">
+      <div class="card slim">
+        <h2 data-t="lost"></h2>
+        <p id="reason"></p>
+        <button id="again" class="primary" type="button" data-t="again"></button>
+        <button id="home" class="link" type="button" data-t="home"></button>
+      </div>
+    </section>
+
+    <section id="confirm" class="sheet over" hidden>
+      <div class="card slim">
+        <h2 data-t="leaveTitle"></h2>
+        <p id="cost"></p>
+        <button id="stay" class="primary" type="button" data-t="stay"></button>
+        <button id="gone" class="link" type="button" data-t="exit"></button>
+      </div>
+    </section>
+
+    <section id="book" class="sheet over" hidden>
+      <div class="card broad">
+        <h2 data-t="howTo"></h2>
+        <ul class="book"></ul>
+        <ul id="more-rules"></ul>
+        <p class="muted" data-t="origin"></p>
+        <button id="shut" class="primary" type="button" data-t="gotIt"></button>
+      </div>
+    </section>
+
+    <section id="addons" class="sheet over" hidden>
+      <div class="card broad">
+        <h2 data-t="extras"></h2>
+        <p id="addonsLead" class="lead"></p>
+        <ul id="switches"></ul>
+        <button id="addonsDone" class="primary" type="button" data-t="done"></button>
+      </div>
+    </section>
+
+    <section id="secret" class="sheet over" hidden>
+      <div class="card slim">
+        <h2 data-t="ordersTitle"></h2>
+        <ul id="goals"></ul>
+        <p class="muted" data-t="ordersLead"></p>
+        <button id="secretDone" class="primary" type="button" data-t="gotIt"></button>
+      </div>
+    </section>
+
+    <div id="toast" role="alert"></div>
+  <script src="../full.js" data-start="#solo,#learn,#create,#accept,#join button"></script>
+</body>
+</html>

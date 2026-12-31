@@ -191,6 +191,62 @@ window.GAMES = [
       { src: 'media/workshop/4-boot.jpg', en: 'Clean and polish a worn boot', ru: 'Отмойте и начистите старый сапог' },
       { src: 'media/workshop/3-book.jpg', en: 'Bind an old book and press gold into the leather', ru: 'Переплетите старую книгу и вытисните золото на коже' }
     ]
+  },
+  {
+    id: 'farlands',
+    title: 'FARLANDS',
+    name: { en: 'FARLANDS', ru: 'ТРИДЕВЯТЬ' },
+    logo: { en: 'media/farlands/logo-en.webp', ru: 'media/farlands/logo-ru.webp' },
+    inside: { en: 'Inside FARLANDS', ru: 'Что внутри «Тридевять»' },
+    play: 'farlands/',
+    poster: 'media/farlands/poster.jpg',
+    video: 'media/farlands/gameplay.mp4',
+    pitch: {
+      en: 'Lay tiles and grow a forest kingdom in the sky, with friends by link or against bots. The game is fully based on the rules of the board game Carcassonne and only shows how they can work on phones and PC. It is unofficial.',
+      ru: 'Выкладывай плитки и строй лесное царство в небе: с друзьями по ссылке или против ботов. Игра полностью основана на правилах настольной игры «Каркассон» и служит только примером её интерпретации для телефонов и ПК. Она неофициальная.'
+    },
+    facts: {
+      en: ['Online, 2-4 players, or bots', 'Six expansions to mix', 'Desktop and phone, no install'],
+      ru: ['По сети на 2-4 игроков или с ботами', 'Шесть дополнений на выбор', 'Компьютер и телефон, без установки']
+    },
+    controls: {
+      en: [['Drag', 'take a tile and place it'], ['Round arrow', 'turn the tile'], ['Click', 'pick a spot for a pawn'], ['Wheel', 'zoom the map']],
+      ru: [['Тянуть', 'взять плитку и положить'], ['Круглая стрелка', 'повернуть плитку'], ['Клик', 'выбрать место фигурке'], ['Колесо', 'масштаб карты']]
+    },
+    phone: { en: 'On a phone, drag tiles with a finger and pinch to zoom.', ru: 'На телефоне тяните плитки пальцем, масштаб меняется щипком.' },
+    how: { en: 'How I made FARLANDS', ru: 'Как я сделал «Тридевять»' },
+    made: {
+      time: { en: '2 days', ru: '2 дня' },
+      before: { src: 'media/farlands/before.jpg', en: 'Day one: a sketch of the style I picked out of six', ru: 'Первый день: эскиз стиля, который я выбрал из шести' },
+      after: { src: 'media/farlands/2.jpg', en: 'Day two: a forest kingdom where every player has an animal', ru: 'Второй день: лесное царство, где у каждого игрока свой зверь' },
+      turned: {
+        en: 'The turning point was the finished city. At first points were just added to a number. Now the camera pulls back, the tiles jump, and the points fly to the players.',
+        ru: 'Перелом случился с достроенным городом. Сначала к числу просто прибавлялись очки. Теперь камера отъезжает, плитки подпрыгивают, а очки разлетаются по игрокам.'
+      },
+      me: {
+        en: 'To bring a tile-laying board game to the browser. A tile stays plain until you place it, then houses and bushes grow on it. You take tiles from the stack yourself, the little workers live on the map, and on a phone all buttons sit at the edges.',
+        ru: 'Перенести настольную игру с плитками в браузер. Плитка простая, пока её не положишь, а на карте на ней вырастают дома и кусты. Плитки игрок берёт из стопки сам, фигурки живут на карте, а на телефоне все кнопки убраны к краям.'
+      },
+      ai: {
+        en: 'Wrote the rules, bots, multiplayer, tutorial, sounds, texts and tests. They built the 3D models in Blender with a script, using reference pictures made in Gemini.',
+        ru: 'Написали правила, ботов, мультиплеер, обучение, звуки, тексты и тесты. 3D-модели собрали скриптом в Blender по образцам из Gemini.'
+      },
+      test: {
+        en: 'I played on a PC and sent notes with screenshots after each round. Three browsers played full matches, and a test compared the map on all screens after every turn. Playtests with other people come next.',
+        ru: 'Я играл на компьютере и после каждого круга писал правки со снимками экрана. Три браузера проходили партии до конца, а тест сверял карту на всех экранах после каждого хода. Плейтесты с другими людьми впереди.'
+      },
+      cut: {
+        en: 'The river expansion. Also the numbers that told you in advance how many points a pawn would bring: now points appear only when something is finished.',
+        ru: 'Дополнение с рекой. И числа, которые заранее показывали, сколько очков принесёт фигурка: теперь очки появляются, только когда что-то достроено.'
+      },
+      tools: { en: 'Claude Code, Three.js, PurrNet Cheetah, Blender, Gemini, Playwright', ru: 'Claude Code, Three.js, PurrNet Cheetah, Blender, Gemini, Playwright' }
+    },
+    shots: [
+      { src: 'media/farlands/1.jpg', en: 'The game shows what a tile will finish before you place it', ru: 'Игра заранее показывает, что достроит плитка' },
+      { src: 'media/farlands/2.jpg', en: 'Close the wall, and the city is finished', ru: 'Замкните стену, и город достроен' },
+      { src: 'media/farlands/3.jpg', en: 'Houses take the colours of the animal that holds the city', ru: 'Дома окрашены в цвета зверя, который держит город' },
+      { src: 'media/farlands/4.jpg', en: 'Turn on any mix of six expansions', ru: 'Включайте любые из шести дополнений' }
+    ]
   }
 ];
 
