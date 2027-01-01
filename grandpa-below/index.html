@@ -14,6 +14,6 @@ let l='';try{l=JSON.parse(localStorage.getItem('deep-lang'))}catch{}
 if(l!=='ru'&&l!=='en')l=/^(ru|uk|be|kk)/i.test(navigator.language||'')?'ru':'en';
 const s=document.createElement('script');s.src='game-'+l+'.js';document.head.append(s);
 </script>
-<script src="../full.js" data-keys data-skip="#gear,#tune button,#shop button" data-top="12px" data-right="70px"></script>
+<script src="../full.js" data-keys data-skip="#gear,#tune,#shop button" data-top="12px" data-right="70px"></script>
 </body>
 </html>

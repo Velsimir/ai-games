@@ -54,7 +54,7 @@ function foe(c,m,t=0){
   c.restore()
 }
 
-const DEF={start:20,power:115,bite:5,rate:.085,plus:4,lamps:5,hard:1,grow:.12,steep:.022,toll:2,leak:14,half:1,chill:1,danger:1,grav:620,pour:.16,dense:1,epic:5,lift:.92,ride:10,stone:1.35,peak:1.9,find:40,gift:6,mut:70,price:6,ore:1,regrow:1,ice:.75,soap:.5,crumbs:450,maps:1,shake:1,sound:.6,mus:1};
+const DEF={start:20,power:115,bite:5,rate:.085,plus:4,lamps:5,hard:1,grow:.12,steep:.022,toll:2,leak:14,half:1,chill:1,danger:1,grav:620,pour:.16,dense:1,epic:5,lift:.92,ride:10,stone:1.35,peak:1.9,find:40,gift:6,mut:70,price:6,ore:1,regrow:1,ice:.75,soap:.5,crumbs:450,maps:1,shake:1,sound:.6,music:.6};
 const P={...DEF};
 const TUNE=[];
 const CS=36,CN=8,W=288,RW=28,TW=W+RW,TB=94,PAN=122;
