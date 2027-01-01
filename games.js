@@ -104,8 +104,8 @@ window.GAMES = [
       ru: 'Пачинко, которое копает вниз. Насыпь шары в трубы, жми кнопку и смотри, как они грызут песок, лёд, лаву и соты. Крот Кузьмич ищет деда, который ушёл вниз и не вернулся.'
     },
     facts: {
-      en: ['8 balls that merge into 15 new ones', '7 places, each with its own material', 'Desktop and phone, no install'],
-      ru: ['8 шаров и 15 слияний', '7 мест, у каждого свой материал', 'Компьютер и телефон, без установки']
+      en: ['8 balls, 15 merges', '7 places, each with its own material', 'Desktop and phone'],
+      ru: ['8 шаров и 15 слияний', '7 мест, у каждого свой материал', 'Компьютер и телефон']
     },
     controls: {
       en: [['Click a pipe', 'pour in a ball, hold for more'], ['Ball card', 'choose which ball to pour'], ['Red button or Space', 'drop the balls'], ['Esc', 'pause']],
@@ -221,8 +221,8 @@ window.GAMES = [
       ru: 'Выкладывай плитки и строй лесное царство в небе: с друзьями по ссылке или против ботов. Игра полностью основана на правилах настольной игры «Каркассон» и служит только примером её интерпретации для телефонов и ПК. Она неофициальная.'
     },
     facts: {
-      en: ['Online, 2-4 players, or bots', 'Six expansions to mix', 'Desktop and phone, no install'],
-      ru: ['По сети на 2-4 игроков или с ботами', 'Шесть дополнений на выбор', 'Компьютер и телефон, без установки']
+      en: ['Online, 2-4 players, or bots', 'Six expansions to mix', 'Desktop and phone'],
+      ru: ['По сети на 2-4 игроков или с ботами', 'Шесть дополнений', 'Компьютер и телефон']
     },
     controls: {
       en: [['Drag', 'take a tile and place it'], ['Round arrow', 'turn the tile'], ['Click', 'pick a spot for a pawn'], ['Wheel', 'zoom the map']],
@@ -279,7 +279,7 @@ window.GAMES = [
     },
     facts: {
       en: ['Online, 2-4 players, or a bot', 'Browser, no install', 'Desktop and phone'],
-      ru: ['По сети на 2-4 игроков или с ботом', 'В браузере, без установки', 'Компьютер и телефон']
+      ru: ['2-4 игрока по сети или бот', 'В браузере, без установки', 'Компьютер и телефон']
     },
     controls: {
       en: [['Drag', 'place a tile'], ['Click', 'pick a tile, then a spot'], ['Wheel', 'zoom the table']],

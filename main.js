@@ -108,6 +108,16 @@
     return a;
   }
 
+  const same = (game, build) => {
+    const box = make('div', 'same');
+    GAMES.forEach((g) => {
+      const n = build(g);
+      if (g !== game) n.classList.add('ghost');
+      box.append(n);
+    });
+    return box;
+  };
+
   function card(game, lang) {
     const box = make('article', 'game');
     const panel = make('div', 'panel');
@@ -120,8 +130,12 @@
       away(itch, game.itch).title = TEXT[lang].tab;
       buttons.append(itch);
     }
-    const facts = make('ul', 'facts');
-    game.facts[lang].forEach((f) => facts.append(make('li', '', f)));
+    const pitch = same(game, (g) => make('p', 'pitch', g.pitch[lang]));
+    const facts = same(game, (g) => {
+      const list = make('ul', 'facts');
+      list.append(...g.facts[lang].map((f) => make('li', '', f)));
+      return list;
+    });
     const title = make('h2', '', game.name ? game.name[lang] : game.title);
     if (game.logo) {
       const mark = make('img');
@@ -129,7 +143,7 @@
       title.className = 'mark';
       title.replaceChildren(mark);
     }
-    panel.append(title, buttons, make('p', '', game.pitch[lang]), facts);
+    panel.append(title, buttons, pitch, facts);
     box.append(screen(game, lang), panel);
     return box;
   }
