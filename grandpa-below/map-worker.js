@@ -54,7 +54,7 @@ function foe(c,m,t=0){
   c.restore()
 }
 
-const DEF={start:20,power:115,bite:5,rate:.085,plus:4,lamps:5,hard:1,grow:.12,steep:.022,toll:2,leak:14,half:1,chill:.5,danger:1,grav:620,pour:.16,dense:1,epic:5,lift:.92,ride:10,stone:1.35,peak:1.9,find:40,gift:6,mut:70,price:6,ore:1,regrow:1,ice:.75,soap:.5,crumbs:450,maps:1,shake:1,sound:.6,music:.6};
+const DEF={start:20,power:115,bite:5,rate:.085,plus:4,lamps:5,hard:1,grow:.12,steep:.022,toll:2,leak:14,half:1,chill:.5,danger:1,grav:620,pour:.16,dense:1,epic:5,lift:.92,ride:10,stone:1.35,peak:1.9,crag:1.5,wall:1.35,find:40,gift:6,mut:70,price:6,ore:1,regrow:1,ice:.75,soap:.5,crumbs:450,maps:1,shake:1,sound:.6,music:.6};
 const P={...DEF};
 const TUNE=[];
 const CS=36,CN=8,W=288,RW=28,TW=W+RW,TB=94,PAN=122;
@@ -144,10 +144,11 @@ const FRESHZ=[[0,1],2,3,4,5,6],RING=[0,1,4,6,3,5,2],FRESHB=[0,0,'i','t','f','m',
 {k:'tnt',n:'',d:''},
 {k:'skull',n:'',d:''}];
 const HILL=mt=>{const i=mt-1,s=i%7;return{mt,goal:GOAL(mt),z:i<6?[...(i?[FRESHZ[i]]:[]),...FRESHZ.slice(0,i||1).flat()]:[...RING.slice(s),...RING.slice(0,s)],...RULES[i<7?i:1+(i-1)%6]}};
+const CRAG=mt=>P.peak**(mt-1)*P.crag**clamp(mt-2,0,2)*P.wall**Math.max(0,mt-4);
 const PWR=n=>n?2*1.6**(n-1):1,COST=n=>n<2?[7,25][n]:Math.round(25*1.25**(n-1)/5)*5,PTS=l=>1+Math.floor(l/5);
 const OLDUP={temper:[12,20,34,56,90],ball:[15,40,90],patch:[50,80,130]};
 const Shop={
-  blank:()=>({v:2,ore:0,up:{},bl:{},seen:[],met:[],from:0,runs:0,say:0,mt:1,top:1,bests:{},rs:0,pt:0,fail:0,rb:0,rn:{},pr:{},nug:0,pm:{},all:0,cb:0,cw:0}),
+  blank:()=>({v:2,ore:0,up:{},bl:{},seen:[],met:[],from:0,runs:0,say:0,mt:1,top:1,bests:{},rs:0,pt:0,fail:0,rb:0,rn:{},pr:{},of:-1,nug:0,pm:{},all:0,cb:0,cw:0}),
   load(s,best=0){const n=this.blank();if(!s)return n;for(const k in OLDUP){const l=s.up&&s.up[k]||0;for(let i=0;i<l;i++)s.ore+=OLDUP[k][i];if(s.up)delete s.up[k]}delete s.ball;if(s.v!==2){const mt=s.mt||1,p=s.pm&&s.pm.pow||0;s.top=mt+(best>=GOAL(mt)?1:0);s.bests={[mt]:best};for(let i=1;i<mt;i++)s.bests[i]=GOAL(i);s.nug=(s.nug||0)+p*(p+1)/2;if(s.pm)delete s.pm.pow;s.pt=0;for(const k in s.bl||{})for(let i=0;i<s.bl[k];i++)s.pt+=PTS(i);delete s.dug;delete s.mr;s.v=2}const any=o=>Object.keys(o||{}).length>0||s.rs>0||s.top>1?1:0;if(s.cb===undefined)s.cb=any(s.bl);if(s.cw===undefined)s.cw=any(s.up);return Object.assign(n,s)},
   best:s=>s.bests[s.mt]||0,
   lvl:(s,k)=>s.up[k]||0,
@@ -166,10 +167,13 @@ const Shop={
   lost(s){s.rn[s.mt]=(s.rn[s.mt]||0)+1;if(s.mt===s.top)s.fail++},
   won(s){const m=s.mt,first=m===s.top,n=first?2+m:0;s.rn[m]=(s.rn[m]||0)+1;if(first){s.top++;s.fail=0}s.nug+=n;Shop.go(s,m+1);return n},
   due:s=>s.pt>=COST(s.rs),
-  offer:s=>!s.rb&&s.top>1&&s.mt===s.top&&Shop.due(s)&&(s.fail>=3&&Shop.best(s)>=GOAL(s.mt)*.45||s.fail>=5),
-  forge(s){if(!Shop.due(s))return false;s.pt-=COST(s.rs);s.rs++;s.rb=1;s.bl={};s.ore=0;s.pr={...s.pr,...s.rn};s.rn={};s.fail=0;Shop.go(s,1);return true},
+  steps(s){let n=0,p=s.pt;while(p>=COST(s.rs+n))p-=COST(s.rs+n++);return n},
+  gain:s=>PWR(s.rs+Shop.steps(s))/PWR(s.rs),
+  has:s=>!!(s.rb||s.rs||s.top>2),
+  offer(s,won){if(s.of===s.rs||s.top<2||s.mt!==s.top||!Shop.due(s))return false;const r=won?s.top>3&&Shop.ease(s,s.mt)<1:s.fail>=3&&Shop.best(s)>=GOAL(s.mt)*.45||s.fail>=5;if(r){s.of=s.rs;s.rb=1}return r},
+  forge(s){const n=Shop.steps(s);if(!n)return false;for(let i=0;i<n;i++)s.pt-=COST(s.rs++);s.rb=1;s.bl={};s.ore=0;s.pr={...s.pr,...s.rn};s.rn={};s.fail=0;Shop.go(s,1);return true},
   force:s=>{const A=Object.values(s.bl),n=(s.bl.n||0)+(A.length?A.reduce((a,b)=>a+b,0)/Math.max(3,A.length):0);return PWR(s.rs)*1.07**(n/2)},
-  ease:(s,mt)=>Shop.force(s)/P.peak**(mt-1),
+  ease:(s,mt)=>Shop.force(s)/CRAG(mt),
   kit:s=>{const old=s.mt<s.top,b=Shop.best(s),e=Shop.ease(s,s.mt);return{mt:s.mt,skip:e>3?3:old||e>1.4?1:0,mk:SPK.filter((k,i)=>i<=s.top||s.seen.includes(k)),nb:s.mt===s.top?FRESHB[s.mt]:0,start:Shop.lvl(s,'start'),sos:Shop.lvl(s,'sos'),lift:Math.min(s.from,Shop.deepest(s)),bl:{...s.bl},dug:Math.round(b/8.7),ore:1.15**Shop.lvl(s,'cart')*1.5**Shop.pl(s,'ore'),pow:PWR(s.rs),boon:Shop.pl(s,'boon'),four:Shop.pl(s,'four')}}};
 
 const GS=4,K=CS/GS,GN=W/GS,GR=1024;
@@ -182,7 +186,7 @@ class World{
   at(gy,gx){return gx<0||gx>=GN?M.wall:gy<this.top||gy>=this.end?0:this.m[(gy&(GR-1))*GN+gx]}
   deep(lv){return 1+lv*P.grow+lv*lv*P.steep}
   hard(m,lv){return m===M.steel?1e9:MH[m]*(m===M.soil||m===M.rock?P.hard*this.deep(lv)*(this.hill.k==='hard'?P.stone:1)*this.tough(lv):m===M.sand?this.deep(lv)*.9:1)}
-  tough(lv){return P.peak**((this.hill.mt-1)*Math.min(1,(lv+1)/10))}
+  tough(lv){return CRAG(this.hill.mt)**Math.min(1,(lv+1)/10)}
   ev(lv){return lv-this.off}
   dens(lv){return Math.min(1.8,lv/22*P.dense)}
   force(){this.rush=1;this.force1();this.rush=0}
