@@ -34,7 +34,7 @@
         ['Prototype on primitives', 'Agents build a playable version in Three.js. Cubes and spheres are enough to feel the core mechanic.'],
         ['Play it and decide', 'If it is fun, the game moves on. If not, I change the idea and we build again.', 'Not fun yet? Back to step 1'],
         ['Try different looks', 'Agents rebuild the prototype in several art styles with assets generated in code. The best one becomes a light MVP.'],
-        ['Go to production', 'Game design agents calculate balance and lay out levels. Development continues in Three.js or moves to Unity, with art from artists or made in Gemini, Krea, Tripo and ComfyUI.'],
+        ['Go to production', 'Game design agents calculate balance and lay out levels. Development continues in Three.js or moves to Unity, Godot, Unreal or another engine, with art from artists or made in Gemini, Krea, Tripo and ComfyUI.'],
         ['Test and improve', 'Bots play the game to check the balance, automated tests catch broken rules, and I play on a real phone. The code is modular, so any mechanic, level or art set can be swapped at any stage.', 'Something feels off? Next iteration']
       ]
     },
@@ -71,7 +71,7 @@
         ['Прототип на примитивах', 'Агенты собирают играбельную версию на Three.js. Кубов и сфер хватает, чтобы почувствовать главную механику.'],
         ['Играем и решаем', 'Если играть интересно, идём дальше. Если нет, меняю идею и собираем заново.', 'Не зацепило? Назад к шагу 1'],
         ['Примеряем стиль', 'Агенты пересобирают прототип в нескольких стилях на графике, созданной кодом. Лучший вариант становится лёгким MVP.'],
-        ['Разработка', 'Агенты-геймдизайнеры считают баланс и собирают уровни. Игра остаётся на Three.js или переезжает на Unity, а графику делают художники или Gemini, Krea, Tripo и ComfyUI.'],
+        ['Разработка', 'Агенты-геймдизайнеры считают баланс и собирают уровни. Игра остаётся на Three.js или переезжает на Unity, Godot, Unreal или другой движок, а графику делают художники или Gemini, Krea, Tripo и ComfyUI.'],
         ['Проверяем и улучшаем', 'Боты проходят игру и проверяют баланс, автотесты ловят сломанные правила, а я играю на настоящем телефоне. Код модульный, поэтому механику, уровень или графику можно заменить на любом этапе.', 'Что-то не так? Новая итерация']
       ]
     }
