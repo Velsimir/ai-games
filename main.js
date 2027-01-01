@@ -27,7 +27,7 @@
       ads: 'Playable ads',
       adsLead: 'I also build playable ads: short interactive versions of a game that people try right inside the ad. Mobile games I made them for:',
       port: 'Need it on another engine?',
-      portText: 'Three.js is my fastest way to test an idea. I am ready to move any of these games to the engine your team works with, Unity included.',
+      portText: 'Three.js is my fastest way to test an idea. I am ready to move any of these games to the engine your team works with: Unity, Godot, Unreal or another one.',
       rows: { me: 'What I decided', ai: 'What the agents did', test: 'How it was tested', cut: 'What I cut and why', tools: 'Tools' },
       steps: [
         ['Mix mechanics', 'I combine mechanics from different games, even ones that seem impossible to put together, and sketch the idea on plain shapes.'],
@@ -64,7 +64,7 @@
       ads: 'Плееблы',
       adsLead: 'Ещё я делаю плееблы: короткие интерактивные версии игры, в которые играют прямо в рекламе. Мобильные игры, для которых я их собирал:',
       port: 'Нужен другой движок?',
-      portText: 'На Three.js я быстрее всего проверяю идею. Готов перенести любую из этих игр на движок, с которым работает ваша команда, в том числе на Unity.',
+      portText: 'На Three.js я быстрее всего проверяю идею. Готов перенести любую из этих игр на движок, с которым работает ваша команда: Unity, Godot, Unreal или другой.',
       rows: { me: 'Что решил я', ai: 'Что сделали агенты', test: 'Как проверяли', cut: 'Что вырезал и почему', tools: 'Инструменты' },
       steps: [
         ['Смешиваю механики', 'Беру механики из разных игр, даже те, что на первый взгляд несовместимы, и набрасываю идею на простых фигурах.'],
