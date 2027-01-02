@@ -11,8 +11,8 @@
     <meta name="apple-mobile-web-app-title" content="Farlands" />
     <meta name="description" content="A tile-laying board game for 2-4 players or solo against bots. Build a floating fairy-tale kingdom in the browser." />
     <link rel="apple-touch-icon" href="./icon.png" />
-    <script type="module" crossorigin src="./assets/index-LKMnruYW.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BIjDGMKW.css">
+    <script type="module" crossorigin src="./assets/index-CD34STFZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BFhDKUSt.css">
   </head>
   <body data-screen="loading">
     <canvas id="game"></canvas>
@@ -60,7 +60,7 @@
 
     <section id="menu" class="sheet">
       <div id="front">
-        <header id="sign"><h1 data-t="game"></h1><p data-t="lead"></p></header>
+        <header id="sign"><h1 data-t="game"></h1><p data-t="lead"></p><button id="wide" type="button" data-label="full"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" /></svg></button></header>
         <div id="planks">
           <p id="notice" class="notice" hidden></p>
           <div id="alone">
@@ -99,12 +99,14 @@
         <div class="option"><span data-t="fields"></span><div id="fields" role="group" class="seg" data-label="fields"></div></div>
         <div class="option"><span data-t="tips"></span><div id="tips" role="group" class="seg" data-label="tips"></div></div>
         <div class="option" id="clock"><span data-t="timer"></span><div id="timer" role="group" class="seg" data-label="timer"></div></div>
-        <button id="start" class="primary" type="button" data-t="start"></button>
+        <div class="go"><button id="ready" class="primary" type="button" aria-pressed="false"><b></b><small></small></button><button id="start" class="primary" type="button" data-t="start"></button></div>
         <p id="why" class="muted"></p>
         <p id="keep" class="notice" hidden data-t="keep"></p>
         <button id="quit" class="link" type="button" data-t="leaveRoom"></button>
       </div>
     </section>
+
+    <section id="count" class="sheet over"><div class="tally"><p data-t="starting"></p><b id="number" aria-live="assertive"></b><button id="halt" class="second" type="button" data-t="unready"></button></div></section>
 
     <section id="result" class="sheet over">
       <div class="card broad">
