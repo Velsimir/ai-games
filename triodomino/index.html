@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#123f80" />
     <title>Triodomino</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fb4'/%3E%3Cpath d='M16 6 28 26H4Z' fill='%23fff' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='13' r='1.8'/%3E%3Ccircle cx='10' cy='23' r='1.8'/%3E%3Ccircle cx='22' cy='23' r='1.8'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-bka2FwMh.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C38mY1Vc.css">
+    <script type="module" crossorigin src="./assets/index-CF5YfXzV.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-HaUQ0xYn.css">
   </head>
   <body data-screen="loading">
     <canvas id="game"></canvas>
@@ -67,12 +67,14 @@
         <button id="copy" class="second wide" type="button" data-t="copy"></button>
         <ul id="people"></ul>
         <div class="timer"><span data-t="timer"></span><div id="timer" role="group" class="seg" data-label="timer"></div></div>
-        <button id="start" class="primary" type="button" data-t="start"></button>
+        <div class="go"><button id="ready" class="primary" type="button" aria-pressed="false"><b></b><small></small></button><button id="start" class="primary" type="button" data-t="start"></button></div>
         <p id="why" class="muted"></p>
         <p id="keep" class="notice" hidden data-t="keep"></p>
         <button id="quit" class="link" type="button" data-t="leaveRoom"></button>
       </div>
     </section>
+
+    <section id="count" class="sheet over"><div class="tally"><p data-t="starting"></p><b id="number" aria-live="assertive"></b><button id="halt" class="second" type="button" data-t="unready"></button></div></section>
 
     <section id="result" class="sheet over">
       <div class="card broad">
